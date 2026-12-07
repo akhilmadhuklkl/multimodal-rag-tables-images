@@ -29,5 +29,15 @@ python scripts/create_demo_pdf.py
 
 The generated PDF is intentionally ignored by Git because it is a local test artifact.
 
+To run the full benchmark locally:
+
+```powershell
+python scripts/create_demo_pdf.py
+python scripts/run_demo_evaluation.py
+```
+
+If `GEMINI_API_KEY` is configured, the command generates answers with Gemini;
+otherwise it still exercises retrieval and reports the fallback behavior.
+
 The end-to-end test in `tests/test_e2e.py` verifies the complete backend flow:
 upload, inspection, indexing, retrieval, and grounded-answer fallback.
