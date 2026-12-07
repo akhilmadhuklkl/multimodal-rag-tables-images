@@ -9,7 +9,7 @@
 ## Milestone 2: PDF inspection
 
 - Extract page text (completed initial version)
-- Detect tables and images (initial table extraction added)
+- Detect tables and images (initial table and image extraction added)
 - Preserve page and source metadata
 
 ## Milestone 3: Multimodal indexing

@@ -80,6 +80,15 @@ function App() {
                     </table>
                   </div>
                 ))}
+                {page.images.map((image) => (
+                  <figure className="image-preview" key={image.filename}>
+                    <img
+                      src={`http://localhost:8000/media/${inspection.filename.replace(/\.pdf$/i, "")}/images/${image.filename}`}
+                      alt={`Page ${page.page_number} image ${image.image_number}`}
+                    />
+                    <figcaption>{image.width} × {image.height} · {image.extension.toUpperCase()}</figcaption>
+                  </figure>
+                ))}
               </article>
             ))}
           </div>

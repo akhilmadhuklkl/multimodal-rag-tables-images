@@ -12,6 +12,7 @@ class Settings:
     log_level: str = "INFO"
     vector_store_path: str = "chroma_db"
     upload_directory: str = "data/raw"
+    media_directory: str = "data/processed"
 
 
 def get_settings() -> Settings:
@@ -21,4 +22,5 @@ def get_settings() -> Settings:
         log_level=os.getenv("LOG_LEVEL", "INFO"),
         vector_store_path=os.getenv("VECTOR_STORE_PATH", "chroma_db"),
         upload_directory=os.getenv("UPLOAD_DIRECTORY", "data/raw"),
+        media_directory=os.getenv("MEDIA_DIRECTORY", "data/processed"),
     )

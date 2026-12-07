@@ -5,9 +5,10 @@ from pathlib import Path
 import pymupdf
 
 from backend.table_extractor import extract_page_tables
+from backend.image_extractor import extract_page_images
 
 
-def inspect_pdf(pdf_path: str | Path) -> dict[str, object]:
+def inspect_pdf(pdf_path: str | Path, media_directory: str | Path = "data/processed") -> dict[str, object]:
     """Extract useful page-level text and metadata from a PDF."""
 
     path = Path(pdf_path)
@@ -19,12 +20,16 @@ def inspect_pdf(pdf_path: str | Path) -> dict[str, object]:
         for page_number, page in enumerate(document, start=1):
             text = " ".join(page.get_text("text").split())
             tables = extract_page_tables(page)
+            images = extract_page_images(
+                document, page, page_number, Path(media_directory) / path.stem / "images"
+            )
             pages.append(
                 {
                     "page_number": page_number,
                     "text": text,
                     "character_count": len(text),
-                    "image_count": len(page.get_images(full=True)),
+                    "image_count": len(images),
+                    "images": images,
                     "table_count": len(tables),
                     "tables": tables,
                 }

@@ -1,5 +1,6 @@
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from src.config import get_settings
 from backend.pdf_parser import inspect_pdf
@@ -8,6 +9,7 @@ from backend.uploads import save_pdf
 
 settings = get_settings()
 app = FastAPI(title=settings.app_name, version="0.1.0")
+app.mount("/media", StaticFiles(directory=settings.media_directory, check_dir=False), name="media")
 
 app.add_middleware(
     CORSMiddleware,
@@ -42,6 +44,6 @@ def inspect_document(document_id: str) -> dict[str, object]:
 
     pdf_path = f"{settings.upload_directory}/{document_id}.pdf"
     try:
-        return inspect_pdf(pdf_path)
+        return inspect_pdf(pdf_path, settings.media_directory)
     except FileNotFoundError as error:
         raise HTTPException(status_code=404, detail="Document not found.") from error
