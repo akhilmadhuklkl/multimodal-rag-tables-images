@@ -41,6 +41,7 @@
 - Retrieve relevant content
 - Pass original tables or images when needed
 - Return source page references
+- Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation
 

@@ -68,7 +68,8 @@ Questions must contain 1–500 characters, and `limit` must be between 1 and 20.
 
 Retrieves evidence and generates a grounded Gemini answer with source pages.
 
-Example response shape:
+Example response shape. The answer includes a `Sources:` page-citation footer
+if the model does not include an inline citation itself:
 
 ```json
 {

@@ -6,3 +6,11 @@ def test_generate_answer_reports_missing_evidence():
 
     assert result["status"] == "no_results"
     assert result["sources"] == []
+
+
+def test_generate_answer_includes_sources_without_api_key(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    result = generate_answer("What is the revenue?", [{"page_number": 2, "content_type": "table", "content": "| Revenue |\n| --- |\n| 180 |"}])
+
+    assert result["status"] == "retrieval_only"
+    assert "[Page 2]" in result["answer"]
