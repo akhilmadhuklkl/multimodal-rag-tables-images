@@ -17,6 +17,7 @@ function App() {
   const [metrics, setMetrics] = useState([]);
   const [documents, setDocuments] = useState([]);
   const [showArchived, setShowArchived] = useState(false);
+  const [actionInProgress, setActionInProgress] = useState("");
 
   async function refreshDocuments(includeArchived = showArchived) {
     const response = await fetch(`http://localhost:8000/api/documents?include_archived=${includeArchived}`);
@@ -24,6 +25,7 @@ function App() {
   }
 
   async function reopenDocument(document) {
+    setActionInProgress(`open-${document.document_id}`);
     setProcessingStatus("Reopening saved document...");
     try {
       const response = await fetch(`http://localhost:8000/api/documents/${document.document_id}/workspace`);
@@ -40,29 +42,40 @@ function App() {
       setStatus("error");
       setProcessingStatus("Could not reopen document");
       setMessage(error.message);
+    } finally {
+      setActionInProgress("");
     }
   }
 
   async function archiveDocument(documentId) {
+    setActionInProgress(`archive-${documentId}`);
+    try {
     const response = await fetch(`http://localhost:8000/api/documents/${documentId}/archive`, { method: "POST" });
     if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not archive document."); return; }
     setMessage("Document archived.");
     await refreshDocuments();
+    } finally { setActionInProgress(""); }
   }
 
   async function restoreDocument(documentId) {
+    setActionInProgress(`restore-${documentId}`);
+    try {
     const response = await fetch(`http://localhost:8000/api/documents/${documentId}/restore`, { method: "POST" });
     if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not restore document."); return; }
     setMessage("Document restored.");
     await refreshDocuments(true);
+    } finally { setActionInProgress(""); }
   }
 
   async function deleteDocument(documentId) {
     if (!window.confirm("Permanently delete this archived document and its local files?")) return;
+    setActionInProgress(`delete-${documentId}`);
+    try {
     const response = await fetch(`http://localhost:8000/api/documents/${documentId}`, { method: "DELETE" });
     if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not delete document."); return; }
     setMessage("Document permanently deleted.");
     await refreshDocuments(true);
+    } finally { setActionInProgress(""); }
   }
 
   useEffect(() => {
@@ -318,14 +331,14 @@ function App() {
               <div className="history-row" key={document.document_id}>
                 <strong>{document.filename}</strong>
                 <span>{document.status}</span>
-                {!document.archived && <button type="button" onClick={() => reopenDocument(document)}>Open</button>}
+                {!document.archived && <button type="button" disabled={Boolean(actionInProgress)} onClick={() => reopenDocument(document)}>{actionInProgress === `open-${document.document_id}` ? "Opening..." : "Open"}</button>}
                 {document.archived ? (
                   <>
-                    <button type="button" onClick={() => restoreDocument(document.document_id)}>Restore</button>
-                    <button type="button" className="delete-button" onClick={() => deleteDocument(document.document_id)}>Delete</button>
+                    <button type="button" disabled={Boolean(actionInProgress)} onClick={() => restoreDocument(document.document_id)}>{actionInProgress === `restore-${document.document_id}` ? "Restoring..." : "Restore"}</button>
+                    <button type="button" disabled={Boolean(actionInProgress)} className="delete-button" onClick={() => deleteDocument(document.document_id)}>{actionInProgress === `delete-${document.document_id}` ? "Deleting..." : "Delete"}</button>
                   </>
                 ) : (
-                  <button type="button" className="archive-button" onClick={() => archiveDocument(document.document_id)}>Archive</button>
+                  <button type="button" disabled={Boolean(actionInProgress)} className="archive-button" onClick={() => archiveDocument(document.document_id)}>{actionInProgress === `archive-${document.document_id}` ? "Archiving..." : "Archive"}</button>
                 )}
               </div>
             ))}
