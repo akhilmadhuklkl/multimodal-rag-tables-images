@@ -24,11 +24,14 @@ This project will build a Retrieval-Augmented Generation (RAG) system that can a
 
 ## Project status
 
-Initial repository setup. Implementation will be developed step by step.
+Core local workflow is implemented: upload, PDF inspection, OCR fallback, table and
+image extraction, Gemini descriptions, retrieval, grounded answers, evaluation,
+history management, and custom UI.
 
 ## Getting started
 
-The first milestone is document inspection and extraction. See `docs/roadmap.md` for the learning plan.
+See [`docs/roadmap.md`](docs/roadmap.md) for the learning plan and
+[`docs/development.md`](docs/development.md) for complete local setup instructions.
 
 GitHub Actions runs the Python tests and frontend build automatically on pushes and pull requests.
 
