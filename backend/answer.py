@@ -2,6 +2,8 @@
 
 import os
 
+from backend.numeric import numeric_hint
+
 
 def generate_answer(question: str, retrieved: list[dict[str, object]]) -> dict[str, object]:
     """Ask Gemini to answer only from retrieved evidence."""
@@ -13,9 +15,10 @@ def generate_answer(question: str, retrieved: list[dict[str, object]]) -> dict[s
     if not api_key:
         return {"status": "retrieval_only", "answer": "A Gemini API key is not configured. Review the retrieved sources below.", "sources": sources}
     evidence = "\n\n".join(f"[Page {r['page_number']} | {r['content_type']}]\n{r['content']}" for r in retrieved)
+    calculation = numeric_hint(question, retrieved)
     prompt = ("Answer the user's question using only the evidence below. If the evidence does not contain the answer, say that clearly. "
               "For numerical questions, preserve exact values. Cite sources like [Page 2].\n\n"
-              f"Question: {question}\n\nEvidence:\n{evidence}")
+              f"Question: {question}\n\nEvidence:\n{evidence}\n\n{calculation or ''}")
     try:
         from google import genai
         client = genai.Client(api_key=api_key)
