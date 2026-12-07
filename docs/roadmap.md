@@ -1,0 +1,31 @@
+# Roadmap
+
+## Milestone 1: Repository and environment
+
+- Create the project structure
+- Add dependency management
+- Add a small Streamlit application shell
+
+## Milestone 2: PDF inspection
+
+- Extract page text
+- Detect tables and images
+- Preserve page and source metadata
+
+## Milestone 3: Multimodal indexing
+
+- Convert text and table content into searchable records
+- Generate image and chart descriptions
+- Store embeddings and metadata
+
+## Milestone 4: Question answering
+
+- Retrieve relevant content
+- Pass original tables or images when needed
+- Return source page references
+
+## Milestone 5: Evaluation
+
+- Create 20 table and chart questions
+- Compare against text-only RAG
+- Measure exact numerical matches and source correctness
