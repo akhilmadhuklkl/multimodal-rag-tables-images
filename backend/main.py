@@ -244,6 +244,8 @@ def get_metrics() -> dict[str, object]:
 def search_document(document_id: str, q: str = Query(..., min_length=1, max_length=500), limit: int = Query(5, ge=1, le=20)) -> dict[str, object]:
     """Search indexed document records by meaning and return provenance."""
 
+    if not q.strip():
+        raise HTTPException(status_code=422, detail="Question must contain non-whitespace characters.")
     index = get_index(document_id)
     if index is None:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")
@@ -256,6 +258,8 @@ def search_document(document_id: str, q: str = Query(..., min_length=1, max_leng
 def ask_document(document_id: str, q: str = Query(..., min_length=1, max_length=500), limit: int = Query(5, ge=1, le=20)) -> dict[str, object]:
     """Retrieve evidence and generate a grounded answer."""
 
+    if not q.strip():
+        raise HTTPException(status_code=422, detail="Question must contain non-whitespace characters.")
     index = get_index(document_id)
     if index is None:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")
