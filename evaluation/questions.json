@@ -1,0 +1,37 @@
+[
+  {
+    "id": "table-001",
+    "question": "What was the revenue in 2024?",
+    "expected_answer": "180",
+    "expected_page": 2,
+    "content_type": "table"
+  },
+  {
+    "id": "table-002",
+    "question": "Which year had the highest revenue?",
+    "expected_answer": "2024",
+    "expected_page": 2,
+    "content_type": "table"
+  },
+  {
+    "id": "table-003",
+    "question": "What was the total sales amount?",
+    "expected_answer": "300",
+    "expected_page": 3,
+    "content_type": "table"
+  },
+  {
+    "id": "chart-001",
+    "question": "What trend does the sales chart show?",
+    "expected_answer": "sales increased",
+    "expected_page": 4,
+    "content_type": "chart"
+  },
+  {
+    "id": "ocr-001",
+    "question": "What is the title on the scanned page?",
+    "expected_answer": "annual performance",
+    "expected_page": 5,
+    "content_type": "ocr"
+  }
+]
