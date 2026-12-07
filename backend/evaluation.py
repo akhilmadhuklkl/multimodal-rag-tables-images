@@ -1,6 +1,7 @@
 """Evaluation metrics for answer accuracy and source correctness."""
 
 import re
+from collections.abc import Callable
 
 
 def normalize_answer(value: str) -> str:
@@ -32,3 +33,14 @@ def summarize_evaluation(results: list[dict[str, object]]) -> dict[str, float | 
         "answer_accuracy": round(sum(result["answer_match"] for result in results) / total * 100, 2),
         "source_accuracy": round(sum(result["source_match"] for result in results) / total * 100, 2),
     }
+
+
+def run_evaluation(index, questions: list[dict[str, object]], answer_function: Callable) -> dict[str, object]:
+    """Run benchmark questions against an index and return a report."""
+
+    results = []
+    for case in questions:
+        retrieved = index.search(case["question"], limit=8)
+        prediction = answer_function(case["question"], retrieved)
+        results.append({"id": case.get("id"), **evaluate_prediction(case, prediction)})
+    return {"summary": summarize_evaluation(results), "results": results}

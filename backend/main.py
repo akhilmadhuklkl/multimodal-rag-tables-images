@@ -9,6 +9,9 @@ from backend.vision import describe_image
 from backend.records import build_records
 from backend.vector_index import VectorIndex
 from backend.answer import generate_answer
+from backend.evaluation import run_evaluation
+import json
+from pathlib import Path
 
 
 settings = get_settings()
@@ -112,3 +115,15 @@ def ask_document(document_id: str, q: str, limit: int = 5) -> dict[str, object]:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")
     retrieved = index.search(q, min(max(limit, 1), 8))
     return {"query": q, "retrieved": retrieved, **generate_answer(q, retrieved)}
+
+
+@app.post("/api/documents/{document_id}/evaluate")
+def evaluate_document(document_id: str) -> dict[str, object]:
+    """Run the starter benchmark against an indexed document."""
+
+    index = indexes.get(document_id)
+    if index is None:
+        raise HTTPException(status_code=409, detail="Document is not indexed yet.")
+    questions_path = Path(__file__).parent.parent / "evaluation" / "questions.json"
+    questions = json.loads(questions_path.read_text(encoding="utf-8"))
+    return run_evaluation(index, questions, generate_answer)

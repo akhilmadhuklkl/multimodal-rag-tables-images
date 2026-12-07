@@ -10,3 +10,7 @@ type. The evaluation layer measures two important outcomes:
 The starter file contains five representative questions. Before the final review,
 we will expand it to at least 20 questions covering tables, charts, OCR, images,
 comparisons, and calculations.
+
+The API endpoint `POST /api/documents/{document_id}/evaluate` runs the benchmark
+against an indexed document and returns both the summary metrics and the result
+for every question.
