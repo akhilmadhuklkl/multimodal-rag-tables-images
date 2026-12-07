@@ -22,6 +22,26 @@ function App() {
     if (response.ok) setDocuments((await response.json()).documents);
   }
 
+  async function reopenDocument(document) {
+    setProcessingStatus("Reopening saved document...");
+    try {
+      const response = await fetch(`http://localhost:8000/api/documents/${document.document_id}/workspace`);
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || "Could not reopen document.");
+      setDocumentId(document.document_id);
+      setInspection(result.inspection);
+      setStatus("success");
+      setProcessingStatus("Ready for questions");
+      setMessage(`${document.filename} reopened.`);
+      setAnswer(null);
+      setResults([]);
+    } catch (error) {
+      setStatus("error");
+      setProcessingStatus("Could not reopen document");
+      setMessage(error.message);
+    }
+  }
+
   useEffect(() => {
     refreshDocuments();
   }, []);
@@ -271,6 +291,7 @@ function App() {
               <div className="history-row" key={document.document_id}>
                 <strong>{document.filename}</strong>
                 <span>{document.status}</span>
+                <button type="button" onClick={() => reopenDocument(document)}>Open</button>
               </div>
             ))}
           </div>

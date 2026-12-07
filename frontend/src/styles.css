@@ -30,6 +30,7 @@ h2 { margin: 0 0 10px; }
 .history-list { display: grid; gap: 8px; margin-top: 16px; }
 .history-row { display: flex; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 12px; background: #f7f8fc; color: #4f5a72; }
 .history-row span { color: #5264d8; font-size: 13px; text-transform: capitalize; }
+.history-row button { border: 0; border-radius: 8px; padding: 7px 10px; color: white; background: #5264d8; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .inspection-panel { margin-top: 24px; padding: 32px; border: 1px solid #dfe4f0; border-radius: 22px; background: white; }
 .inspection-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .stat-chip { padding: 8px 12px; border-radius: 999px; color: #3e4dab; background: #eef0ff; font-size: 13px; font-weight: 700; }

@@ -79,6 +79,16 @@ def list_documents() -> dict[str, object]:
     return {"documents": load_documents(settings.document_registry_path)}
 
 
+@app.get("/api/documents/{document_id}/workspace")
+def restore_document_workspace(document_id: str) -> dict[str, object]:
+    """Reload inspection data and restore the saved index for a document."""
+    index = get_index(document_id)
+    if index is None:
+        raise HTTPException(status_code=409, detail="No saved index exists for this document.")
+    inspection = inspect_document(document_id)
+    return {"document_id": document_id, "inspection": inspection, "status": "ready"}
+
+
 @app.post("/api/documents/upload")
 async def upload_document(file: UploadFile = File(...)) -> dict[str, str | int]:
     """Receive one PDF and store it for the document-processing pipeline."""
