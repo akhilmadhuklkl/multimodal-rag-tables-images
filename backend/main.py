@@ -12,11 +12,15 @@ from backend.answer import generate_answer
 from backend.evaluation import run_evaluation
 from backend.evaluation import compare_summaries
 from backend.baseline import text_only_records
+from src.logging_config import configure_logging
 import json
+import logging
 from pathlib import Path
 
 
 settings = get_settings()
+configure_logging(settings.log_level)
+logger = logging.getLogger("multimodal_rag.api")
 indexes: dict[str, VectorIndex] = {}
 document_status: dict[str, dict[str, str]] = {}
 
@@ -70,6 +74,7 @@ async def upload_document(file: UploadFile = File(...)) -> dict[str, str | int]:
         content = await file.read()
         result = save_pdf(settings.upload_directory, file.filename or "document.pdf", content)
         set_document_status(result["document_id"], "uploaded", "PDF uploaded successfully.")
+        logger.info("document_uploaded", extra={"event_data": {"document_id": result["document_id"], "size_bytes": result["size_bytes"]}})
         return {**result, "processing_status": "uploaded"}
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
@@ -83,10 +88,12 @@ def inspect_document(document_id: str) -> dict[str, object]:
     try:
         result = inspect_pdf(pdf_path, settings.media_directory)
         set_document_status(document_id, "inspected", "PDF pages inspected.")
+        logger.info("document_inspected", extra={"event_data": {"document_id": document_id, "page_count": result["page_count"]}})
         return result
     except FileNotFoundError as error:
         raise HTTPException(status_code=404, detail="Document not found.") from error
     except Exception as error:
+        logger.exception("document_processing_failed", extra={"event_data": {"document_id": document_id}})
         raise processing_error(document_id, error) from error
 
 
@@ -107,6 +114,7 @@ def describe_document_images(document_id: str) -> dict[str, object]:
             image_path = f"{settings.media_directory}/{document_id}/images/{image['filename']}"
             image.update(describe_image(image_path))
     set_document_status(document_id, "described", "Images and charts analyzed.")
+    logger.info("images_described", extra={"event_data": {"document_id": document_id}})
     return inspection
 
 
@@ -136,6 +144,7 @@ def index_document(document_id: str) -> dict[str, object]:
     except Exception as error:
         raise processing_error(document_id, error) from error
     set_document_status(document_id, "ready", "Document is ready for questions.")
+    logger.info("document_indexed", extra={"event_data": {"document_id": document_id, "record_count": records_response["record_count"]}})
     return {"document_id": document_id, "record_count": records_response["record_count"], "status": "indexed"}
 
 
