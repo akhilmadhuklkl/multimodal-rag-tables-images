@@ -8,6 +8,7 @@ from backend.uploads import save_pdf
 from backend.vision import describe_image
 from backend.records import build_records
 from backend.vector_index import VectorIndex
+from backend.answer import generate_answer
 
 
 settings = get_settings()
@@ -100,3 +101,14 @@ def search_document(document_id: str, q: str, limit: int = 5) -> dict[str, objec
     if index is None:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")
     return {"query": q, "results": index.search(q, min(max(limit, 1), 20))}
+
+
+@app.post("/api/documents/{document_id}/ask")
+def ask_document(document_id: str, q: str, limit: int = 5) -> dict[str, object]:
+    """Retrieve evidence and generate a grounded answer."""
+
+    index = indexes.get(document_id)
+    if index is None:
+        raise HTTPException(status_code=409, detail="Document is not indexed yet.")
+    retrieved = index.search(q, min(max(limit, 1), 8))
+    return {"query": q, "retrieved": retrieved, **generate_answer(q, retrieved)}

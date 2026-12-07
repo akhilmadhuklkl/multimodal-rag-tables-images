@@ -46,5 +46,9 @@ td { padding: 10px; border: 1px solid #e0e4ee; text-align: left; }
 .result-meta { display: flex; justify-content: space-between; gap: 12px; color: #5264d8; font-size: 12px; }
 .result-meta span { color: #687089; }
 .result-card p { margin: 10px 0 0; color: #4f5a72; line-height: 1.6; white-space: pre-wrap; }
+.answer-card { margin-top: 20px; padding: 20px; border-radius: 16px; color: white; background: #182456; }
+.answer-card .section-label { color: #cbd4ff; }
+.answer-text { margin: 0; line-height: 1.7; white-space: pre-wrap; }
+.answer-sources { margin: 14px 0 0; color: #cbd4ff; font-size: 13px; }
 
 @media (max-width: 640px) { .hero { padding: 32px 24px; } .workspace-card { align-items: flex-start; flex-direction: column; } .search-form { flex-direction: column; } .result-meta { flex-direction: column; gap: 4px; } }

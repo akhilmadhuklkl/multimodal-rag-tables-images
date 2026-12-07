@@ -9,6 +9,7 @@ function App() {
   const [documentId, setDocumentId] = useState("");
   const [question, setQuestion] = useState("");
   const [results, setResults] = useState([]);
+  const [answer, setAnswer] = useState(null);
   const [searching, setSearching] = useState(false);
 
   async function uploadPdf(event) {
@@ -17,6 +18,8 @@ function App() {
     setStatus("uploading");
     setMessage("");
     setInspection(null);
+    setAnswer(null);
+    setResults([]);
     const formData = new FormData();
     formData.append("file", file);
     try {
@@ -55,11 +58,13 @@ function App() {
     setSearching(true);
     try {
       const response = await fetch(
-        `http://localhost:8000/api/documents/${documentId}/search?q=${encodeURIComponent(question)}`,
+        `http://localhost:8000/api/documents/${documentId}/ask?q=${encodeURIComponent(question)}`,
+        { method: "POST" },
       );
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Search failed.");
       setResults(result.results);
+      setAnswer(result);
     } catch (error) {
       setMessage(error.message);
       setStatus("error");
@@ -151,6 +156,13 @@ function App() {
                 </article>
               ))}
             </div>
+          )}
+          {answer && (
+            <article className="answer-card">
+              <p className="section-label">GROUNDED ANSWER</p>
+              <p className="answer-text">{answer.answer}</p>
+              {answer.sources.length > 0 && <p className="answer-sources">Sources: {answer.sources.map((page) => `Page ${page}`).join(", ")}</p>}
+            </article>
           )}
         </section>
       )}
