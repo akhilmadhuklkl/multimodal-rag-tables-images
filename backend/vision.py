@@ -21,7 +21,7 @@ def describe_image(image_path: str | Path) -> dict[str, str]:
         mime_type = "image/jpeg" if path.suffix.lower() in {".jpg", ".jpeg"} else f"image/{path.suffix.lstrip('.') }"
         client = genai.Client(api_key=api_key)
         response = client.models.generate_content(
-            model=os.getenv("VISION_MODEL", "gemini-2.5-flash"),
+            model=os.getenv("VISION_MODEL", "gemini-3.5-flash-lite"),
             contents=[
                 "Describe this PDF figure or chart, including visible labels and values. Be concise and factual.",
                 types.Part.from_bytes(data=base64.b64decode(encoded), mime_type=mime_type),
