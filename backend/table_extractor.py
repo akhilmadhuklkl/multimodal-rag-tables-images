@@ -6,7 +6,9 @@ from typing import Any
 def normalize_table(rows: list[list[Any]]) -> list[list[str]]:
     """Convert table cells to clean strings while preserving the grid."""
 
-    return [["" if cell is None else " ".join(str(cell).split()) for cell in row] for row in rows]
+    normalized = [["" if cell is None else " ".join(str(cell).split()) for cell in row] for row in rows]
+    width = max((len(row) for row in normalized), default=0)
+    return [row + [""] * (width - len(row)) for row in normalized]
 
 
 def extract_page_tables(page: Any) -> list[dict[str, object]]:
@@ -16,10 +18,14 @@ def extract_page_tables(page: Any) -> list[dict[str, object]]:
     In that case, return no tables and let later OCR/layout strategies handle it.
     """
 
-    try:
-        finder = page.find_tables()
-    except Exception:
-        return []
+    finder = None
+    for strategy in ("lines", "text"):
+        try:
+            finder = page.find_tables(strategy=strategy)
+            if finder is not None and finder.tables:
+                break
+        except Exception:
+            finder = None
     if finder is None:
         return []
 

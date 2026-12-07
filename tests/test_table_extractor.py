@@ -16,3 +16,26 @@ def test_table_extraction_is_safe_when_detector_is_unavailable():
     assert extract_page_tables(page) == []
 
     document.close()
+
+
+def test_table_extraction_tries_fallback_and_pads_rows():
+    class Table:
+        def extract(self):
+            return [["Header", "Value"], ["A"]]
+
+    class Finder:
+        tables = [Table()]
+
+    class Page:
+        def __init__(self):
+            self.strategies = []
+
+        def find_tables(self, strategy):
+            self.strategies.append(strategy)
+            return Finder() if strategy == "text" else None
+
+    page = Page()
+    result = extract_page_tables(page)
+
+    assert page.strategies == ["lines", "text"]
+    assert result[0]["rows"] == [["Header", "Value"], ["A", ""]]

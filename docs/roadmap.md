@@ -12,6 +12,7 @@
 - Add optional OCR fallback for scanned pages (completed initial version)
 - Generate optional vision descriptions for extracted images (completed initial version)
 - Detect tables and images (initial table and image extraction added)
+- Add table-detection fallback strategies and row normalization (completed)
 - Preserve page and source metadata
 
 ## Milestone 3: Multimodal indexing
