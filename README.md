@@ -30,6 +30,8 @@ Initial repository setup. Implementation will be developed step by step.
 
 The first milestone is document inspection and extraction. See `docs/roadmap.md` for the learning plan.
 
+GitHub Actions runs the Python tests and frontend build automatically on pushes and pull requests.
+
 ## Development
 
 ```powershell
