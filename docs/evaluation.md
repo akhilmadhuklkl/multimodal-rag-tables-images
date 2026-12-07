@@ -13,6 +13,10 @@ comparisons, calculations, and source selection.
 The comparison helper reports how much multimodal RAG improves answer and source
 accuracy over a text-only baseline.
 
+The evaluation endpoint now runs both indexes against the same 20 questions and
+returns the multimodal report, the text-only baseline report, and the accuracy
+improvement between them.
+
 The API endpoint `POST /api/documents/{document_id}/evaluate` runs the benchmark
 against an indexed document and returns both the summary metrics and the result
 for every question.

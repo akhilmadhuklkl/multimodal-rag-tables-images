@@ -10,6 +10,8 @@ from backend.records import build_records
 from backend.vector_index import VectorIndex
 from backend.answer import generate_answer
 from backend.evaluation import run_evaluation
+from backend.evaluation import compare_summaries
+from backend.baseline import text_only_records
 import json
 from pathlib import Path
 
@@ -126,4 +128,11 @@ def evaluate_document(document_id: str) -> dict[str, object]:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")
     questions_path = Path(__file__).parent.parent / "evaluation" / "questions.json"
     questions = json.loads(questions_path.read_text(encoding="utf-8"))
-    return run_evaluation(index, questions, generate_answer)
+    records = index.records
+    multimodal_report = run_evaluation(index, questions, generate_answer)
+    baseline_report = run_evaluation(VectorIndex.build(text_only_records(records)), questions, generate_answer)
+    return {
+        "multimodal": multimodal_report,
+        "text_only_baseline": baseline_report,
+        "improvement": compare_summaries(multimodal_report["summary"], baseline_report["summary"]),
+    }

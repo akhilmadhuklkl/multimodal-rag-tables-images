@@ -188,12 +188,12 @@ function App() {
             <article className="evaluation-card">
               <p className="section-label">EVALUATION REPORT</p>
               <div className="metric-grid">
-                <div><strong>{evaluation.summary.answer_accuracy}%</strong><span>Answer accuracy</span></div>
-                <div><strong>{evaluation.summary.source_accuracy}%</strong><span>Source accuracy</span></div>
-                <div><strong>{evaluation.summary.total_questions}</strong><span>Questions</span></div>
+                <div><strong>{evaluation.multimodal.summary.answer_accuracy}%</strong><span>Multimodal accuracy</span></div>
+                <div><strong>{evaluation.text_only_baseline.summary.answer_accuracy}%</strong><span>Text-only accuracy</span></div>
+                <div><strong>+{evaluation.improvement.answer_accuracy_delta}%</strong><span>Improvement</span></div>
               </div>
               <div className="evaluation-results">
-                {evaluation.results.map((result) => (
+                {evaluation.multimodal.results.map((result) => (
                   <div className="evaluation-row" key={result.id}>
                     <span>{result.id}</span>
                     <span>{result.answer_match ? "Answer ✓" : "Answer ✕"} · {result.source_match ? "Source ✓" : "Source ✕"}</span>
