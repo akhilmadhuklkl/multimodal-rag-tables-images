@@ -25,6 +25,12 @@ def set_document_status(document_id: str, status: str, message: str = "") -> Non
     document_status[document_id] = {"status": status, "message": message}
 
 
+def processing_error(document_id: str, error: Exception) -> HTTPException:
+    message = f"Processing failed: {error}"
+    set_document_status(document_id, "failed", message)
+    return HTTPException(status_code=500, detail=message)
+
+
 def index_path(document_id: str) -> Path:
     return Path(settings.vector_store_path) / f"{document_id}.pkl"
 
@@ -80,6 +86,8 @@ def inspect_document(document_id: str) -> dict[str, object]:
         return result
     except FileNotFoundError as error:
         raise HTTPException(status_code=404, detail="Document not found.") from error
+    except Exception as error:
+        raise processing_error(document_id, error) from error
 
 
 @app.post("/api/documents/{document_id}/describe-images")
@@ -91,6 +99,8 @@ def describe_document_images(document_id: str) -> dict[str, object]:
         inspection = inspect_pdf(pdf_path, settings.media_directory)
     except FileNotFoundError as error:
         raise HTTPException(status_code=404, detail="Document not found.") from error
+    except Exception as error:
+        raise processing_error(document_id, error) from error
 
     for page in inspection["pages"]:
         for image in page["images"]:
@@ -109,6 +119,8 @@ def get_document_records(document_id: str) -> dict[str, object]:
         inspection = inspect_pdf(pdf_path, settings.media_directory)
     except FileNotFoundError as error:
         raise HTTPException(status_code=404, detail="Document not found.") from error
+    except Exception as error:
+        raise processing_error(document_id, error) from error
     records = build_records(inspection)
     return {"filename": inspection["filename"], "record_count": len(records), "records": records}
 
@@ -118,8 +130,11 @@ def index_document(document_id: str) -> dict[str, object]:
     """Build a local vector index for one uploaded document."""
 
     records_response = get_document_records(document_id)
-    indexes[document_id] = VectorIndex.build(records_response["records"])
-    indexes[document_id].save(index_path(document_id))
+    try:
+        indexes[document_id] = VectorIndex.build(records_response["records"])
+        indexes[document_id].save(index_path(document_id))
+    except Exception as error:
+        raise processing_error(document_id, error) from error
     set_document_status(document_id, "ready", "Document is ready for questions.")
     return {"document_id": document_id, "record_count": records_response["record_count"], "status": "indexed"}
 

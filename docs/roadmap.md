@@ -25,6 +25,7 @@
 - Store embeddings and metadata
 - Persist local indexes across backend restarts (completed baseline version)
 - Track document-processing status from upload to ready (completed)
+- Capture processing failures with user-readable details (completed)
 
 ## Milestone 4: Question answering
 
