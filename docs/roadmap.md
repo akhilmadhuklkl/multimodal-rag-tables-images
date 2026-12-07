@@ -31,6 +31,7 @@
 - Add confirmed deletion for archived documents (completed)
 - Validate document identifiers before local file operations (completed)
 - Return clear client errors for invalid document IDs (completed)
+- Validate API question and result-limit parameters (completed)
 - Add safe structured backend logging (completed)
 - Measure processing and question-answering time (completed baseline)
 

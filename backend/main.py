@@ -1,4 +1,4 @@
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -241,7 +241,7 @@ def get_metrics() -> dict[str, object]:
 
 
 @app.get("/api/documents/{document_id}/search")
-def search_document(document_id: str, q: str, limit: int = 5) -> dict[str, object]:
+def search_document(document_id: str, q: str = Query(..., min_length=1, max_length=500), limit: int = Query(5, ge=1, le=20)) -> dict[str, object]:
     """Search indexed document records by meaning and return provenance."""
 
     index = get_index(document_id)
@@ -253,7 +253,7 @@ def search_document(document_id: str, q: str, limit: int = 5) -> dict[str, objec
 
 
 @app.post("/api/documents/{document_id}/ask")
-def ask_document(document_id: str, q: str, limit: int = 5) -> dict[str, object]:
+def ask_document(document_id: str, q: str = Query(..., min_length=1, max_length=500), limit: int = Query(5, ge=1, le=20)) -> dict[str, object]:
     """Retrieve evidence and generate a grounded answer."""
 
     index = get_index(document_id)

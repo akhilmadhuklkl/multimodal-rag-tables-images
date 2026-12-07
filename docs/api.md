@@ -61,6 +61,8 @@ Reloads a document inspection and restores its saved index.
 
 Returns the most relevant records and similarity scores.
 
+Questions must contain 1–500 characters, and `limit` must be between 1 and 20.
+
 ### `POST /api/documents/{document_id}/ask?q=question`
 
 Retrieves evidence and generates a grounded Gemini answer with source pages.
