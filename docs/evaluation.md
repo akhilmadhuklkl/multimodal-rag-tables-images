@@ -7,9 +7,11 @@ type. The evaluation layer measures two important outcomes:
 - Answer accuracy: whether the expected answer appears in the generated answer.
 - Source accuracy: whether the expected page is included in the cited sources.
 
-The starter file contains five representative questions. Before the final review,
-we will expand it to at least 20 questions covering tables, charts, OCR, images,
-comparisons, and calculations.
+The benchmark now contains 20 questions covering tables, charts, OCR, images,
+comparisons, calculations, and source selection.
+
+The comparison helper reports how much multimodal RAG improves answer and source
+accuracy over a text-only baseline.
 
 The API endpoint `POST /api/documents/{document_id}/evaluate` runs the benchmark
 against an indexed document and returns both the summary metrics and the result

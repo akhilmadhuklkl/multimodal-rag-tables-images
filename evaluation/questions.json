@@ -1,37 +1,22 @@
 [
-  {
-    "id": "table-001",
-    "question": "What was the revenue in 2024?",
-    "expected_answer": "180",
-    "expected_page": 2,
-    "content_type": "table"
-  },
-  {
-    "id": "table-002",
-    "question": "Which year had the highest revenue?",
-    "expected_answer": "2024",
-    "expected_page": 2,
-    "content_type": "table"
-  },
-  {
-    "id": "table-003",
-    "question": "What was the total sales amount?",
-    "expected_answer": "300",
-    "expected_page": 3,
-    "content_type": "table"
-  },
-  {
-    "id": "chart-001",
-    "question": "What trend does the sales chart show?",
-    "expected_answer": "sales increased",
-    "expected_page": 4,
-    "content_type": "chart"
-  },
-  {
-    "id": "ocr-001",
-    "question": "What is the title on the scanned page?",
-    "expected_answer": "annual performance",
-    "expected_page": 5,
-    "content_type": "ocr"
-  }
+  {"id":"table-001","question":"What was the revenue in 2024?","expected_answer":"180","expected_page":2,"content_type":"table"},
+  {"id":"table-002","question":"Which year had the highest revenue?","expected_answer":"2024","expected_page":2,"content_type":"table"},
+  {"id":"table-003","question":"What was the total revenue?","expected_answer":"550","expected_page":2,"content_type":"table"},
+  {"id":"table-004","question":"What was the lowest revenue?","expected_answer":"100","expected_page":2,"content_type":"table"},
+  {"id":"table-005","question":"What was the average revenue?","expected_answer":"137.5","expected_page":2,"content_type":"table"},
+  {"id":"table-006","question":"What was the revenue in 2022?","expected_answer":"120","expected_page":2,"content_type":"table"},
+  {"id":"table-007","question":"How much did revenue increase from 2023 to 2024?","expected_answer":"30","expected_page":2,"content_type":"table"},
+  {"id":"table-008","question":"Which table contains yearly revenue values?","expected_answer":"revenue","expected_page":2,"content_type":"table"},
+  {"id":"table-009","question":"What is the first year listed?","expected_answer":"2021","expected_page":2,"content_type":"table"},
+  {"id":"table-010","question":"How many revenue entries are listed?","expected_answer":"4","expected_page":2,"content_type":"table"},
+  {"id":"chart-001","question":"What trend does the revenue chart show?","expected_answer":"revenue increased","expected_page":3,"content_type":"chart"},
+  {"id":"chart-002","question":"Which year has the tallest bar?","expected_answer":"2024","expected_page":3,"content_type":"chart"},
+  {"id":"chart-003","question":"What value is shown for 2023 in the chart?","expected_answer":"150","expected_page":3,"content_type":"chart"},
+  {"id":"chart-004","question":"What is the title of the chart?","expected_answer":"revenue growth","expected_page":3,"content_type":"chart"},
+  {"id":"chart-005","question":"Does the chart show growth or decline?","expected_answer":"growth","expected_page":3,"content_type":"chart"},
+  {"id":"ocr-001","question":"What is the title on the scanned page?","expected_answer":"annual performance","expected_page":4,"content_type":"ocr"},
+  {"id":"ocr-002","question":"What kind of page is being tested?","expected_answer":"scanned page","expected_page":4,"content_type":"ocr"},
+  {"id":"text-001","question":"What is the document used to test?","expected_answer":"text, tables, charts, images, and OCR","expected_page":1,"content_type":"text"},
+  {"id":"text-002","question":"What is the name of the report?","expected_answer":"multimodal RAG demo report","expected_page":1,"content_type":"text"},
+  {"id":"source-001","question":"Which page contains the revenue table?","expected_answer":"page 2","expected_page":2,"content_type":"source"}
 ]

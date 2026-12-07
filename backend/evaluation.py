@@ -44,3 +44,12 @@ def run_evaluation(index, questions: list[dict[str, object]], answer_function: C
         prediction = answer_function(case["question"], retrieved)
         results.append({"id": case.get("id"), **evaluate_prediction(case, prediction)})
     return {"summary": summarize_evaluation(results), "results": results}
+
+
+def compare_summaries(multimodal: dict[str, float | int], text_only: dict[str, float | int]) -> dict[str, float]:
+    """Return accuracy improvements from multimodal RAG over a baseline."""
+
+    return {
+        "answer_accuracy_delta": round(float(multimodal["answer_accuracy"]) - float(text_only["answer_accuracy"]), 2),
+        "source_accuracy_delta": round(float(multimodal["source_accuracy"]) - float(text_only["source_accuracy"]), 2),
+    }
