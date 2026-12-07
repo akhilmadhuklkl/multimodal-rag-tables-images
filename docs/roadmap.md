@@ -10,6 +10,7 @@
 
 - Extract page text (completed initial version)
 - Add optional OCR fallback for scanned pages (completed initial version)
+- Generate optional vision descriptions for extracted images (completed initial version)
 - Detect tables and images (initial table and image extraction added)
 - Preserve page and source metadata
 

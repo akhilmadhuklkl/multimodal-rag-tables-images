@@ -23,7 +23,8 @@ function App() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Upload failed.");
       const inspectionResponse = await fetch(
-        `http://localhost:8000/api/documents/${result.document_id}/inspect`,
+        `http://localhost:8000/api/documents/${result.document_id}/describe-images`,
+        { method: "POST" },
       );
       const inspection = await inspectionResponse.json();
       if (!inspectionResponse.ok) {
@@ -87,6 +88,7 @@ function App() {
                       alt={`Page ${page.page_number} image ${image.image_number}`}
                     />
                     <figcaption>{image.width} × {image.height} · {image.extension.toUpperCase()}</figcaption>
+                    {image.description && <p className="image-description">{image.description}</p>}
                   </figure>
                 ))}
               </article>

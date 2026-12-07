@@ -5,6 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from src.config import get_settings
 from backend.pdf_parser import inspect_pdf
 from backend.uploads import save_pdf
+from backend.vision import describe_image
 
 
 settings = get_settings()
@@ -47,3 +48,20 @@ def inspect_document(document_id: str) -> dict[str, object]:
         return inspect_pdf(pdf_path, settings.media_directory)
     except FileNotFoundError as error:
         raise HTTPException(status_code=404, detail="Document not found.") from error
+
+
+@app.post("/api/documents/{document_id}/describe-images")
+def describe_document_images(document_id: str) -> dict[str, object]:
+    """Generate optional vision descriptions for the document's extracted images."""
+
+    pdf_path = f"{settings.upload_directory}/{document_id}.pdf"
+    try:
+        inspection = inspect_pdf(pdf_path, settings.media_directory)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail="Document not found.") from error
+
+    for page in inspection["pages"]:
+        for image in page["images"]:
+            image_path = f"{settings.media_directory}/{document_id}/images/{image['filename']}"
+            image.update(describe_image(image_path))
+    return inspection
