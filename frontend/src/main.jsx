@@ -20,8 +20,15 @@ function App() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Upload failed.");
+      const inspectionResponse = await fetch(
+        `http://localhost:8000/api/documents/${result.document_id}/inspect`,
+      );
+      const inspection = await inspectionResponse.json();
+      if (!inspectionResponse.ok) {
+        throw new Error(inspection.detail || "Document inspection failed.");
+      }
       setStatus("success");
-      setMessage(`${result.filename} is ready for processing.`);
+      setMessage(`${result.filename} uploaded. ${inspection.page_count} page(s) inspected.`);
     } catch (error) {
       setStatus("error");
       setMessage(error.message);

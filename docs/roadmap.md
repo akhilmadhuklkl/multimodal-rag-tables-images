@@ -8,7 +8,7 @@
 
 ## Milestone 2: PDF inspection
 
-- Extract page text
+- Extract page text (completed initial version)
 - Detect tables and images
 - Preserve page and source metadata
 

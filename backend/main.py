@@ -2,6 +2,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.config import get_settings
+from backend.pdf_parser import inspect_pdf
 from backend.uploads import save_pdf
 
 
@@ -33,3 +34,14 @@ async def upload_document(file: UploadFile = File(...)) -> dict[str, str | int]:
         return save_pdf(settings.upload_directory, file.filename or "document.pdf", content)
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
+
+
+@app.get("/api/documents/{document_id}/inspect")
+def inspect_document(document_id: str) -> dict[str, object]:
+    """Inspect an uploaded document and return page-level text."""
+
+    pdf_path = f"{settings.upload_directory}/{document_id}.pdf"
+    try:
+        return inspect_pdf(pdf_path)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail="Document not found.") from error
