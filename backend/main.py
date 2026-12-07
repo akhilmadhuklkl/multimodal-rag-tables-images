@@ -7,9 +7,11 @@ from backend.pdf_parser import inspect_pdf
 from backend.uploads import save_pdf
 from backend.vision import describe_image
 from backend.records import build_records
+from backend.vector_index import VectorIndex
 
 
 settings = get_settings()
+indexes: dict[str, VectorIndex] = {}
 app = FastAPI(title=settings.app_name, version="0.1.0")
 app.mount("/media", StaticFiles(directory=settings.media_directory, check_dir=False), name="media")
 
@@ -79,3 +81,22 @@ def get_document_records(document_id: str) -> dict[str, object]:
         raise HTTPException(status_code=404, detail="Document not found.") from error
     records = build_records(inspection)
     return {"filename": inspection["filename"], "record_count": len(records), "records": records}
+
+
+@app.post("/api/documents/{document_id}/index")
+def index_document(document_id: str) -> dict[str, object]:
+    """Build a local vector index for one uploaded document."""
+
+    records_response = get_document_records(document_id)
+    indexes[document_id] = VectorIndex.build(records_response["records"])
+    return {"document_id": document_id, "record_count": records_response["record_count"], "status": "indexed"}
+
+
+@app.get("/api/documents/{document_id}/search")
+def search_document(document_id: str, q: str, limit: int = 5) -> dict[str, object]:
+    """Search indexed document records by meaning and return provenance."""
+
+    index = indexes.get(document_id)
+    if index is None:
+        raise HTTPException(status_code=409, detail="Document is not indexed yet.")
+    return {"query": q, "results": index.search(q, min(max(limit, 1), 20))}

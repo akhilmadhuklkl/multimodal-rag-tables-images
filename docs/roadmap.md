@@ -17,6 +17,7 @@
 ## Milestone 3: Multimodal indexing
 
 - Convert text, tables, OCR, and images into searchable records (completed initial version)
+- Build a local vector index and search endpoint (completed baseline version)
 - Generate image and chart descriptions
 - Store embeddings and metadata
 
