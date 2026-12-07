@@ -16,9 +16,10 @@ function App() {
   const [processingStatus, setProcessingStatus] = useState("");
   const [metrics, setMetrics] = useState([]);
   const [documents, setDocuments] = useState([]);
+  const [showArchived, setShowArchived] = useState(false);
 
-  async function refreshDocuments() {
-    const response = await fetch("http://localhost:8000/api/documents");
+  async function refreshDocuments(includeArchived = showArchived) {
+    const response = await fetch(`http://localhost:8000/api/documents?include_archived=${includeArchived}`);
     if (response.ok) setDocuments((await response.json()).documents);
   }
 
@@ -46,6 +47,12 @@ function App() {
     const response = await fetch(`http://localhost:8000/api/documents/${documentId}/archive`, { method: "POST" });
     if (!response.ok) return;
     await refreshDocuments();
+  }
+
+  async function restoreDocument(documentId) {
+    const response = await fetch(`http://localhost:8000/api/documents/${documentId}/restore`, { method: "POST" });
+    if (!response.ok) return;
+    await refreshDocuments(true);
   }
 
   useEffect(() => {
@@ -289,6 +296,9 @@ function App() {
       <section className="history-panel">
         <p className="section-label">DOCUMENT HISTORY</p>
         <h2>Previously uploaded documents</h2>
+        <button className="history-toggle" type="button" onClick={() => { setShowArchived(!showArchived); refreshDocuments(!showArchived); }}>
+          {showArchived ? "Show active documents" : "Show archived documents"}
+        </button>
         {documents.length === 0 ? (
           <p className="muted">Uploaded documents will appear here.</p>
         ) : (
@@ -297,8 +307,12 @@ function App() {
               <div className="history-row" key={document.document_id}>
                 <strong>{document.filename}</strong>
                 <span>{document.status}</span>
-                <button type="button" onClick={() => reopenDocument(document)}>Open</button>
-                <button type="button" className="archive-button" onClick={() => archiveDocument(document.document_id)}>Archive</button>
+                {!document.archived && <button type="button" onClick={() => reopenDocument(document)}>Open</button>}
+                {document.archived ? (
+                  <button type="button" onClick={() => restoreDocument(document.document_id)}>Restore</button>
+                ) : (
+                  <button type="button" className="archive-button" onClick={() => archiveDocument(document.document_id)}>Archive</button>
+                )}
               </div>
             ))}
           </div>

@@ -32,6 +32,7 @@ h2 { margin: 0 0 10px; }
 .history-row span { color: #5264d8; font-size: 13px; text-transform: capitalize; }
 .history-row button { border: 0; border-radius: 8px; padding: 7px 10px; color: white; background: #5264d8; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .history-row .archive-button { color: #687089; background: #e9ecf5; }
+.history-toggle { margin: 8px 0 12px; border: 0; color: #5264d8; background: transparent; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .inspection-panel { margin-top: 24px; padding: 32px; border: 1px solid #dfe4f0; border-radius: 22px; background: white; }
 .inspection-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .stat-chip { padding: 8px 12px; border-radius: 999px; color: #3e4dab; background: #eef0ff; font-size: 13px; font-weight: 700; }

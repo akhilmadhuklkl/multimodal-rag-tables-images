@@ -28,3 +28,14 @@ def archive_document(path: str | Path, document_id: str) -> bool:
             save_document(path, document)
             return True
     return False
+
+
+def restore_document(path: str | Path, document_id: str) -> bool:
+    """Remove the archived marker without changing document files."""
+    documents = load_documents(path)
+    for document in documents:
+        if document["document_id"] == document_id:
+            document["archived"] = False
+            save_document(path, document)
+            return True
+    return False
