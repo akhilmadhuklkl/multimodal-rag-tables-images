@@ -16,6 +16,10 @@ h1 { margin: 0; font-size: clamp(42px, 8vw, 82px); line-height: .95; }
 .quick-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .quick-nav a { padding: 8px 12px; border: 1px solid #5264d8; border-radius: 999px; color: #e4e8ff; font-size: 13px; text-decoration: none; }
 .quick-nav a:hover { background: #2a397a; }
+.health-indicator { display: inline-flex; align-items: center; gap: 7px; margin-top: 20px; color: #cbd4ff; font-size: 13px; text-transform: capitalize; }
+.health-dot { width: 8px; height: 8px; border-radius: 50%; background: #f2c14e; }
+.health-indicator.connected .health-dot { background: #62d39a; }
+.health-indicator.offline .health-dot { background: #f07b8d; }
 .error-banner { margin-top: 18px; padding: 14px 16px; border: 1px solid #f3bcc7; border-radius: 12px; color: #9e2e45; background: #fff1f3; line-height: 1.5; }
 .workspace-card { display: flex; justify-content: space-between; gap: 24px; align-items: center; margin-top: 24px; padding: 32px; border: 1px solid #dfe4f0; border-radius: 22px; background: white; }
 .section-label { color: #5c6ac4; }

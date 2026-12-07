@@ -18,6 +18,16 @@ function App() {
   const [documents, setDocuments] = useState([]);
   const [showArchived, setShowArchived] = useState(false);
   const [actionInProgress, setActionInProgress] = useState("");
+  const [backendHealth, setBackendHealth] = useState("checking");
+
+  async function checkBackend() {
+    try {
+      const response = await fetch("http://localhost:8000/api/health");
+      setBackendHealth(response.ok ? "connected" : "offline");
+    } catch {
+      setBackendHealth("offline");
+    }
+  }
 
   async function refreshDocuments(includeArchived = showArchived) {
     const response = await fetch(`http://localhost:8000/api/documents?include_archived=${includeArchived}`);
@@ -80,6 +90,9 @@ function App() {
 
   useEffect(() => {
     refreshDocuments();
+    checkBackend();
+    const interval = setInterval(checkBackend, 15000);
+    return () => clearInterval(interval);
   }, []);
 
   async function uploadPdf(event) {
@@ -175,6 +188,9 @@ function App() {
         <p className="subtitle">
           Ask grounded questions about PDFs, tables, charts, and images.
         </p>
+        <div className={`health-indicator ${backendHealth}`}>
+          <span className="health-dot" /> Backend {backendHealth}
+        </div>
         <nav className="quick-nav" aria-label="Workspace sections">
           <a href="#document">Document</a>
           <a href="#questions">Questions</a>
