@@ -28,6 +28,7 @@
 - Capture processing failures with user-readable details (completed)
 - Add local document history registry (completed)
 - Add safe document archiving (completed)
+- Add confirmed deletion for archived documents (completed)
 - Add safe structured backend logging (completed)
 - Measure processing and question-answering time (completed baseline)
 

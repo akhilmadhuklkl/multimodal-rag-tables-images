@@ -55,6 +55,13 @@ function App() {
     await refreshDocuments(true);
   }
 
+  async function deleteDocument(documentId) {
+    if (!window.confirm("Permanently delete this archived document and its local files?")) return;
+    const response = await fetch(`http://localhost:8000/api/documents/${documentId}`, { method: "DELETE" });
+    if (!response.ok) return;
+    await refreshDocuments(true);
+  }
+
   useEffect(() => {
     refreshDocuments();
   }, []);
@@ -309,7 +316,10 @@ function App() {
                 <span>{document.status}</span>
                 {!document.archived && <button type="button" onClick={() => reopenDocument(document)}>Open</button>}
                 {document.archived ? (
-                  <button type="button" onClick={() => restoreDocument(document.document_id)}>Restore</button>
+                  <>
+                    <button type="button" onClick={() => restoreDocument(document.document_id)}>Restore</button>
+                    <button type="button" className="delete-button" onClick={() => deleteDocument(document.document_id)}>Delete</button>
+                  </>
                 ) : (
                   <button type="button" className="archive-button" onClick={() => archiveDocument(document.document_id)}>Archive</button>
                 )}

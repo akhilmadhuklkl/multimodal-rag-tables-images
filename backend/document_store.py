@@ -39,3 +39,19 @@ def restore_document(path: str | Path, document_id: str) -> bool:
             save_document(path, document)
             return True
     return False
+
+
+def delete_document(path: str | Path, document_id: str) -> dict[str, object] | None:
+    """Remove one document from the registry and return its metadata."""
+    documents = load_documents(path)
+    remaining = []
+    deleted = None
+    for document in documents:
+        if document["document_id"] == document_id:
+            deleted = document
+        else:
+            remaining.append(document)
+    if deleted is None:
+        return None
+    Path(path).write_text(json.dumps(remaining, indent=2), encoding="utf-8")
+    return deleted

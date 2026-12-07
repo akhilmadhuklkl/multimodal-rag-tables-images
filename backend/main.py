@@ -14,7 +14,8 @@ from backend.evaluation import compare_summaries
 from backend.baseline import text_only_records
 from src.logging_config import configure_logging
 from src.metrics import measure, summarize_metrics
-from backend.document_store import archive_document, load_documents, restore_document, save_document
+from backend.document_store import archive_document, delete_document, load_documents, restore_document, save_document
+import shutil
 import json
 import logging
 from pathlib import Path
@@ -96,6 +97,24 @@ def restore_document_endpoint(document_id: str) -> dict[str, str]:
     if not restore_document(settings.document_registry_path, document_id):
         raise HTTPException(status_code=404, detail="Document not found.")
     return {"document_id": document_id, "status": "restored"}
+
+
+@app.delete("/api/documents/{document_id}")
+def delete_document_endpoint(document_id: str) -> dict[str, str]:
+    """Permanently delete an archived document and its local artifacts."""
+    documents = load_documents(settings.document_registry_path)
+    document = next((item for item in documents if item["document_id"] == document_id), None)
+    if document is None:
+        raise HTTPException(status_code=404, detail="Document not found.")
+    if not document.get("archived", False):
+        raise HTTPException(status_code=409, detail="Archive the document before deleting it.")
+    delete_document(settings.document_registry_path, document_id)
+    Path(f"{settings.upload_directory}/{document_id}.pdf").unlink(missing_ok=True)
+    shutil.rmtree(Path(settings.media_directory) / document_id, ignore_errors=True)
+    index_path(document_id).unlink(missing_ok=True)
+    indexes.pop(document_id, None)
+    document_status.pop(document_id, None)
+    return {"document_id": document_id, "status": "deleted"}
 
 
 @app.get("/api/documents/{document_id}/workspace")
