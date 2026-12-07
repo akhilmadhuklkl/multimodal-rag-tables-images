@@ -29,3 +29,15 @@ Initial repository setup. Implementation will be developed step by step.
 ## Getting started
 
 The first milestone is document inspection and extraction. See `docs/roadmap.md` for the learning plan.
+
+## Development
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pytest
+streamlit run app.py
+```
+
+Copy `.env.example` to `.env` when local configuration is needed. Do not commit secrets or private PDFs.

@@ -2,6 +2,7 @@ pymupdf
 pandas
 streamlit
 python-dotenv
+pytest
 
 # Add the selected embedding, vector database, and vision-model packages
 # during the implementation milestones.

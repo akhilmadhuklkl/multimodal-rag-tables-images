@@ -1,0 +1,22 @@
+"""Application configuration loaded from environment variables."""
+
+import os
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Settings:
+    """Safe runtime settings for local development."""
+
+    app_name: str = "Multimodal RAG for Tables and Images"
+    log_level: str = "INFO"
+    vector_store_path: str = "chroma_db"
+
+
+def get_settings() -> Settings:
+    """Return settings without exposing or storing secret values."""
+
+    return Settings(
+        log_level=os.getenv("LOG_LEVEL", "INFO"),
+        vector_store_path=os.getenv("VECTOR_STORE_PATH", "chroma_db"),
+    )
