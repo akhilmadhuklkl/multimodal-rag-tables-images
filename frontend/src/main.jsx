@@ -11,6 +11,8 @@ function App() {
   const [results, setResults] = useState([]);
   const [answer, setAnswer] = useState(null);
   const [searching, setSearching] = useState(false);
+  const [evaluation, setEvaluation] = useState(null);
+  const [evaluating, setEvaluating] = useState(false);
 
   async function uploadPdf(event) {
     const file = event.target.files?.[0];
@@ -70,6 +72,21 @@ function App() {
       setStatus("error");
     } finally {
       setSearching(false);
+    }
+  }
+
+  async function evaluateDocument() {
+    setEvaluating(true);
+    try {
+      const response = await fetch(`http://localhost:8000/api/documents/${documentId}/evaluate`, { method: "POST" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || "Evaluation failed.");
+      setEvaluation(result);
+    } catch (error) {
+      setMessage(error.message);
+      setStatus("error");
+    } finally {
+      setEvaluating(false);
     }
   }
 
@@ -144,6 +161,9 @@ function App() {
               {searching ? "Searching..." : "Search"}
             </button>
           </form>
+          <button className="evaluation-button" type="button" onClick={evaluateDocument} disabled={evaluating}>
+            {evaluating ? "Running benchmark..." : "Run evaluation benchmark"}
+          </button>
           {results.length > 0 && (
             <div className="search-results">
               {results.map((result) => (
@@ -162,6 +182,24 @@ function App() {
               <p className="section-label">GROUNDED ANSWER</p>
               <p className="answer-text">{answer.answer}</p>
               {answer.sources.length > 0 && <p className="answer-sources">Sources: {answer.sources.map((page) => `Page ${page}`).join(", ")}</p>}
+            </article>
+          )}
+          {evaluation && (
+            <article className="evaluation-card">
+              <p className="section-label">EVALUATION REPORT</p>
+              <div className="metric-grid">
+                <div><strong>{evaluation.summary.answer_accuracy}%</strong><span>Answer accuracy</span></div>
+                <div><strong>{evaluation.summary.source_accuracy}%</strong><span>Source accuracy</span></div>
+                <div><strong>{evaluation.summary.total_questions}</strong><span>Questions</span></div>
+              </div>
+              <div className="evaluation-results">
+                {evaluation.results.map((result) => (
+                  <div className="evaluation-row" key={result.id}>
+                    <span>{result.id}</span>
+                    <span>{result.answer_match ? "Answer ✓" : "Answer ✕"} · {result.source_match ? "Source ✓" : "Source ✕"}</span>
+                  </div>
+                ))}
+              </div>
             </article>
           )}
         </section>
