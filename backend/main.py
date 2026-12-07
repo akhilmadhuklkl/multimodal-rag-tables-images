@@ -6,6 +6,7 @@ from src.config import get_settings
 from backend.pdf_parser import inspect_pdf
 from backend.uploads import save_pdf
 from backend.vision import describe_image
+from backend.records import build_records
 
 
 settings = get_settings()
@@ -65,3 +66,16 @@ def describe_document_images(document_id: str) -> dict[str, object]:
             image_path = f"{settings.media_directory}/{document_id}/images/{image['filename']}"
             image.update(describe_image(image_path))
     return inspection
+
+
+@app.get("/api/documents/{document_id}/records")
+def get_document_records(document_id: str) -> dict[str, object]:
+    """Return unified records ready for embedding and retrieval."""
+
+    pdf_path = f"{settings.upload_directory}/{document_id}.pdf"
+    try:
+        inspection = inspect_pdf(pdf_path, settings.media_directory)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail="Document not found.") from error
+    records = build_records(inspection)
+    return {"filename": inspection["filename"], "record_count": len(records), "records": records}

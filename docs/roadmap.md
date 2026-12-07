@@ -16,7 +16,7 @@
 
 ## Milestone 3: Multimodal indexing
 
-- Convert text and table content into searchable records
+- Convert text, tables, OCR, and images into searchable records (completed initial version)
 - Generate image and chart descriptions
 - Store embeddings and metadata
 
