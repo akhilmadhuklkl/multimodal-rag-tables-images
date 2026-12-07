@@ -5,12 +5,14 @@ import "./styles.css";
 function App() {
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
+  const [inspection, setInspection] = useState(null);
 
   async function uploadPdf(event) {
     const file = event.target.files?.[0];
     if (!file) return;
     setStatus("uploading");
     setMessage("");
+    setInspection(null);
     const formData = new FormData();
     formData.append("file", file);
     try {
@@ -28,6 +30,7 @@ function App() {
         throw new Error(inspection.detail || "Document inspection failed.");
       }
       setStatus("success");
+      setInspection(inspection);
       setMessage(`${result.filename} uploaded. ${inspection.page_count} page(s) inspected.`);
     } catch (error) {
       setStatus("error");
@@ -44,6 +47,44 @@ function App() {
           Ask grounded questions about PDFs, tables, charts, and images.
         </p>
       </section>
+      {inspection && (
+        <section className="inspection-panel">
+          <div className="inspection-header">
+            <div>
+              <p className="section-label">DOCUMENT INSPECTION</p>
+              <h2>{inspection.filename}</h2>
+            </div>
+            <div className="stat-chip">{inspection.page_count} pages</div>
+          </div>
+          <div className="page-list">
+            {inspection.pages.map((page) => (
+              <article className="page-card" key={page.page_number}>
+                <div className="page-heading">
+                  <strong>Page {page.page_number}</strong>
+                  <span>{page.table_count} table(s) · {page.image_count} image(s)</span>
+                </div>
+                <p className="page-text">{page.text || "No selectable text detected on this page."}</p>
+                {page.tables.map((table) => (
+                  <div className="table-preview" key={table.table_number}>
+                    <p className="table-title">Table {table.table_number}</p>
+                    <table>
+                      <tbody>
+                        {table.rows.map((row, rowIndex) => (
+                          <tr key={rowIndex}>
+                            {row.map((cell, cellIndex) => (
+                              <td key={cellIndex}>{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ))}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="workspace-card">
         <div>
           <p className="section-label">YOUR DOCUMENT</p>
