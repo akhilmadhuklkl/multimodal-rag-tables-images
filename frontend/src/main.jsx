@@ -152,7 +152,12 @@ function App() {
 
   async function searchDocument(event) {
     event.preventDefault();
-    if (!documentId || !question.trim()) return;
+    if (!documentId) return;
+    if (!question.trim()) {
+      setMessage("Please enter a question before searching.");
+      setStatus("error");
+      return;
+    }
     setSearching(true);
     try {
       const response = await fetch(
