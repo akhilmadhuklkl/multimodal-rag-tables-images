@@ -11,6 +11,7 @@ data/demo/
 chroma_db/
 .streamlit/secrets.toml
 .pytest_cache/
+.pytest-tmp/
 .npm/
 frontend/node_modules/
 frontend/dist/
