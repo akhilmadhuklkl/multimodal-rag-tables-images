@@ -17,6 +17,9 @@ h1 { margin: 0; font-size: clamp(42px, 8vw, 82px); line-height: .95; }
 .section-label { color: #5c6ac4; }
 h2 { margin: 0 0 10px; }
 .muted { max-width: 600px; margin: 0; color: #687089; line-height: 1.6; }
-button { border: 0; border-radius: 12px; padding: 14px 20px; color: white; background: #5264d8; font: inherit; font-weight: 700; cursor: pointer; }
+.upload-button { border: 0; border-radius: 12px; padding: 14px 20px; color: white; background: #5264d8; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.upload-button input { display: none; }
+.upload-message { margin: 12px 0 0; color: #5264d8; font-size: 14px; }
+.upload-message.error { color: #bd3e57; }
 
 @media (max-width: 640px) { .hero { padding: 32px 24px; } .workspace-card { align-items: flex-start; flex-direction: column; } }

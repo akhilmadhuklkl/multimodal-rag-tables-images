@@ -1,8 +1,33 @@
-import { StrictMode } from "react";
+import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
 function App() {
+  const [status, setStatus] = useState("idle");
+  const [message, setMessage] = useState("");
+
+  async function uploadPdf(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setStatus("uploading");
+    setMessage("");
+    const formData = new FormData();
+    formData.append("file", file);
+    try {
+      const response = await fetch("http://localhost:8000/api/documents/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || "Upload failed.");
+      setStatus("success");
+      setMessage(`${result.filename} is ready for processing.`);
+    } catch (error) {
+      setStatus("error");
+      setMessage(error.message);
+    }
+  }
+
   return (
     <main className="app-shell">
       <section className="hero">
@@ -21,7 +46,11 @@ function App() {
             the exact source page used by the AI.
           </p>
         </div>
-        <button type="button">Choose PDF</button>
+        <label className="upload-button">
+          {status === "uploading" ? "Uploading..." : "Choose PDF"}
+          <input type="file" accept="application/pdf,.pdf" onChange={uploadPdf} />
+        </label>
+        {message && <p className={`upload-message ${status}`}>{message}</p>}
       </section>
     </main>
   );
