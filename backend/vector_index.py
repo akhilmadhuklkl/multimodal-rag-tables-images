@@ -7,6 +7,8 @@ import pickle
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+MIN_RELEVANCE_SCORE = 0.05
+
 
 @dataclass
 class VectorIndex:
@@ -34,7 +36,8 @@ class VectorIndex:
         results = []
         for index in ranked_indices:
             score = float(scores[index])
-            if score <= 0:
+            # A zero/near-zero cosine score is not useful evidence for RAG.
+            if score < MIN_RELEVANCE_SCORE:
                 continue
             result = dict(self.records[index])
             result["score"] = round(score, 4)

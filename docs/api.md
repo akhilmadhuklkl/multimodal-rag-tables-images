@@ -59,7 +59,8 @@ Reloads a document inspection and restores its saved index.
 
 ### `GET /api/documents/{document_id}/search?q=question`
 
-Returns the most relevant records and similarity scores.
+Returns the most relevant records and similarity scores. Very weak matches are
+filtered out so the answer generator does not receive unrelated evidence.
 
 Questions must contain 1–500 characters, and `limit` must be between 1 and 20.
 

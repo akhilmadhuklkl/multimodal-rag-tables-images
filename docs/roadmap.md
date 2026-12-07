@@ -19,6 +19,7 @@
 
 - Convert text, tables, OCR, and images into searchable records (completed initial version)
 - Build a local vector index and search endpoint (completed baseline version)
+- Filter weak retrieval matches before answer generation (completed)
 - Generate grounded answers with source citations (completed initial version)
 - Add deterministic numerical hints for table questions (completed initial version)
 - Generate image and chart descriptions
