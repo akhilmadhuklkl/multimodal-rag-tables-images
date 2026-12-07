@@ -22,3 +22,6 @@ python scripts/create_demo_pdf.py
 ```
 
 The generated PDF is intentionally ignored by Git because it is a local test artifact.
+
+The end-to-end test in `tests/test_e2e.py` verifies the complete backend flow:
+upload, inspection, indexing, retrieval, and grounded-answer fallback.
