@@ -1,4 +1,4 @@
-import { StrictMode, useState } from "react";
+import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
@@ -15,6 +15,16 @@ function App() {
   const [evaluating, setEvaluating] = useState(false);
   const [processingStatus, setProcessingStatus] = useState("");
   const [metrics, setMetrics] = useState([]);
+  const [documents, setDocuments] = useState([]);
+
+  async function refreshDocuments() {
+    const response = await fetch("http://localhost:8000/api/documents");
+    if (response.ok) setDocuments((await response.json()).documents);
+  }
+
+  useEffect(() => {
+    refreshDocuments();
+  }, []);
 
   async function uploadPdf(event) {
     const file = event.target.files?.[0];
@@ -55,6 +65,7 @@ function App() {
       const metricsResponse = await fetch("http://localhost:8000/api/metrics");
       if (metricsResponse.ok) setMetrics((await metricsResponse.json()).metrics);
       setProcessingStatus("Ready for questions");
+      await refreshDocuments();
     } catch (error) {
       setStatus("error");
       setProcessingStatus("Processing failed");
@@ -248,6 +259,22 @@ function App() {
         </label>
         {message && <p className={`upload-message ${status}`}>{message}</p>}
         {processingStatus && <p className={`processing-status ${status}`}>{processingStatus}</p>}
+      </section>
+      <section className="history-panel">
+        <p className="section-label">DOCUMENT HISTORY</p>
+        <h2>Previously uploaded documents</h2>
+        {documents.length === 0 ? (
+          <p className="muted">Uploaded documents will appear here.</p>
+        ) : (
+          <div className="history-list">
+            {documents.map((document) => (
+              <div className="history-row" key={document.document_id}>
+                <strong>{document.filename}</strong>
+                <span>{document.status}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );

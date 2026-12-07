@@ -26,6 +26,7 @@
 - Persist local indexes across backend restarts (completed baseline version)
 - Track document-processing status from upload to ready (completed)
 - Capture processing failures with user-readable details (completed)
+- Add local document history registry (completed)
 - Add safe structured backend logging (completed)
 - Measure processing and question-answering time (completed baseline)
 

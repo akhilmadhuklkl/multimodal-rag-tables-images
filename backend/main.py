@@ -14,6 +14,7 @@ from backend.evaluation import compare_summaries
 from backend.baseline import text_only_records
 from src.logging_config import configure_logging
 from src.metrics import measure, summarize_metrics
+from backend.document_store import load_documents, save_document
 import json
 import logging
 from pathlib import Path
@@ -28,6 +29,11 @@ document_status: dict[str, dict[str, str]] = {}
 
 def set_document_status(document_id: str, status: str, message: str = "") -> None:
     document_status[document_id] = {"status": status, "message": message}
+    for document in load_documents(settings.document_registry_path):
+        if document["document_id"] == document_id:
+            document.update(document_status[document_id])
+            save_document(settings.document_registry_path, document)
+            break
 
 
 def processing_error(document_id: str, error: Exception) -> HTTPException:
@@ -67,6 +73,12 @@ def health_check() -> dict[str, str]:
     return {"status": "ok", "service": "multimodal-rag-api"}
 
 
+@app.get("/api/documents")
+def list_documents() -> dict[str, object]:
+    """List uploaded document metadata from the local registry."""
+    return {"documents": load_documents(settings.document_registry_path)}
+
+
 @app.post("/api/documents/upload")
 async def upload_document(file: UploadFile = File(...)) -> dict[str, str | int]:
     """Receive one PDF and store it for the document-processing pipeline."""
@@ -75,6 +87,7 @@ async def upload_document(file: UploadFile = File(...)) -> dict[str, str | int]:
         content = await file.read()
         result = save_pdf(settings.upload_directory, file.filename or "document.pdf", content)
         set_document_status(result["document_id"], "uploaded", "PDF uploaded successfully.")
+        save_document(settings.document_registry_path, {"document_id": result["document_id"], "filename": result["filename"], "size_bytes": result["size_bytes"], "status": "uploaded", "message": "PDF uploaded successfully."})
         logger.info("document_uploaded", extra={"event_data": {"document_id": result["document_id"], "size_bytes": result["size_bytes"]}})
         return {**result, "processing_status": "uploaded"}
     except ValueError as error:

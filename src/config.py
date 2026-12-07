@@ -14,6 +14,7 @@ class Settings:
     upload_directory: str = "data/raw"
     media_directory: str = "data/processed"
     vision_model: str = "gemini-3.5-flash-lite"
+    document_registry_path: str = "data/processed/documents.json"
 
 
 def get_settings() -> Settings:
@@ -25,4 +26,5 @@ def get_settings() -> Settings:
         upload_directory=os.getenv("UPLOAD_DIRECTORY", "data/raw"),
         media_directory=os.getenv("MEDIA_DIRECTORY", "data/processed"),
         vision_model=os.getenv("VISION_MODEL", "gemini-3.5-flash-lite"),
+        document_registry_path=os.getenv("DOCUMENT_REGISTRY_PATH", "data/processed/documents.json"),
     )

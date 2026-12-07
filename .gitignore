@@ -9,6 +9,7 @@ data/raw/
 data/processed/
 data/demo/
 chroma_db/
+data/processed/documents.json
 .streamlit/secrets.toml
 .pytest_cache/
 .pytest-tmp/

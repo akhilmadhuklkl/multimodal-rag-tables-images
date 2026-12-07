@@ -1,0 +1,12 @@
+from backend.document_store import load_documents, save_document
+
+
+def test_document_store_saves_and_replaces_metadata(tmp_path):
+    path = tmp_path / "documents.json"
+    save_document(path, {"document_id": "1", "filename": "one.pdf", "status": "uploaded"})
+    save_document(path, {"document_id": "1", "filename": "one.pdf", "status": "ready"})
+
+    documents = load_documents(path)
+
+    assert len(documents) == 1
+    assert documents[0]["status"] == "ready"
