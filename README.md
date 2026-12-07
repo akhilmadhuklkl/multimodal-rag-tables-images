@@ -15,12 +15,12 @@ This project will build a Retrieval-Augmented Generation (RAG) system that can a
 
 ## Planned stack
 
-- Python
+- Python and FastAPI backend
+- React and Vite frontend
 - PyMuPDF
 - pandas
 - ChromaDB
 - Vision-capable language model
-- Streamlit
 
 ## Project status
 
@@ -37,7 +37,11 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 pytest
-streamlit run app.py
+uvicorn backend.main:app --reload
+
+cd frontend
+npm install
+npm run dev
 ```
 
 Copy `.env.example` to `.env` when local configuration is needed. Do not commit secrets or private PDFs.
