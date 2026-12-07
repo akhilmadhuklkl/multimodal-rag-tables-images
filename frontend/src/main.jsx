@@ -61,7 +61,7 @@ function App() {
               <article className="page-card" key={page.page_number}>
                 <div className="page-heading">
                   <strong>Page {page.page_number}</strong>
-                  <span>{page.table_count} table(s) · {page.image_count} image(s)</span>
+                  <span>{page.table_count} table(s) · {page.image_count} image(s) · {page.ocr_used ? "OCR" : "Text"}</span>
                 </div>
                 <p className="page-text">{page.text || "No selectable text detected on this page."}</p>
                 {page.tables.map((table) => (

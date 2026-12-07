@@ -9,6 +9,7 @@
 ## Milestone 2: PDF inspection
 
 - Extract page text (completed initial version)
+- Add optional OCR fallback for scanned pages (completed initial version)
 - Detect tables and images (initial table and image extraction added)
 - Preserve page and source metadata
 
