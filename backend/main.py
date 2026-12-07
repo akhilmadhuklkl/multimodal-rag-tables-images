@@ -15,6 +15,7 @@ from backend.baseline import text_only_records
 from src.logging_config import configure_logging
 from src.metrics import measure, summarize_metrics
 from backend.document_store import archive_document, delete_document, load_documents, restore_document, save_document
+from backend.security import validate_document_id
 import shutil
 import json
 import logging
@@ -44,10 +45,15 @@ def processing_error(document_id: str, error: Exception) -> HTTPException:
 
 
 def index_path(document_id: str) -> Path:
-    return Path(settings.vector_store_path) / f"{document_id}.pkl"
+    return Path(settings.vector_store_path) / f"{validate_document_id(document_id)}.pkl"
+
+
+def document_pdf_path(document_id: str) -> Path:
+    return Path(settings.upload_directory) / f"{validate_document_id(document_id)}.pdf"
 
 
 def get_index(document_id: str) -> VectorIndex | None:
+    document_id = validate_document_id(document_id)
     if document_id in indexes:
         return indexes[document_id]
     path = index_path(document_id)
@@ -109,8 +115,8 @@ def delete_document_endpoint(document_id: str) -> dict[str, str]:
     if not document.get("archived", False):
         raise HTTPException(status_code=409, detail="Archive the document before deleting it.")
     delete_document(settings.document_registry_path, document_id)
-    Path(f"{settings.upload_directory}/{document_id}.pdf").unlink(missing_ok=True)
-    shutil.rmtree(Path(settings.media_directory) / document_id, ignore_errors=True)
+    document_pdf_path(document_id).unlink(missing_ok=True)
+    shutil.rmtree(Path(settings.media_directory) / validate_document_id(document_id), ignore_errors=True)
     index_path(document_id).unlink(missing_ok=True)
     indexes.pop(document_id, None)
     document_status.pop(document_id, None)
@@ -146,7 +152,7 @@ async def upload_document(file: UploadFile = File(...)) -> dict[str, str | int]:
 def inspect_document(document_id: str) -> dict[str, object]:
     """Inspect an uploaded document and return page-level text."""
 
-    pdf_path = f"{settings.upload_directory}/{document_id}.pdf"
+    pdf_path = document_pdf_path(document_id)
     try:
         with measure("pdf_inspection"):
             result = inspect_pdf(pdf_path, settings.media_directory)
@@ -164,7 +170,7 @@ def inspect_document(document_id: str) -> dict[str, object]:
 def describe_document_images(document_id: str) -> dict[str, object]:
     """Generate optional vision descriptions for the document's extracted images."""
 
-    pdf_path = f"{settings.upload_directory}/{document_id}.pdf"
+    pdf_path = document_pdf_path(document_id)
     try:
         inspection = inspect_pdf(pdf_path, settings.media_directory)
     except FileNotFoundError as error:
@@ -185,7 +191,7 @@ def describe_document_images(document_id: str) -> dict[str, object]:
 def get_document_records(document_id: str) -> dict[str, object]:
     """Return unified records ready for embedding and retrieval."""
 
-    pdf_path = f"{settings.upload_directory}/{document_id}.pdf"
+    pdf_path = document_pdf_path(document_id)
     try:
         inspection = inspect_pdf(pdf_path, settings.media_directory)
     except FileNotFoundError as error:
@@ -216,7 +222,7 @@ def index_document(document_id: str) -> dict[str, object]:
 def get_document_status(document_id: str) -> dict[str, str]:
     """Return the latest processing status for a document."""
 
-    if not Path(f"{settings.upload_directory}/{document_id}.pdf").exists():
+    if not document_pdf_path(document_id).exists():
         raise HTTPException(status_code=404, detail="Document not found.")
     return document_status.get(document_id, {"status": "uploaded", "message": "PDF uploaded successfully."})
 
