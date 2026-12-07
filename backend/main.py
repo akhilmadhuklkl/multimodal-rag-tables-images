@@ -18,6 +18,11 @@ from pathlib import Path
 
 settings = get_settings()
 indexes: dict[str, VectorIndex] = {}
+document_status: dict[str, dict[str, str]] = {}
+
+
+def set_document_status(document_id: str, status: str, message: str = "") -> None:
+    document_status[document_id] = {"status": status, "message": message}
 
 
 def index_path(document_id: str) -> Path:
@@ -57,7 +62,9 @@ async def upload_document(file: UploadFile = File(...)) -> dict[str, str | int]:
 
     try:
         content = await file.read()
-        return save_pdf(settings.upload_directory, file.filename or "document.pdf", content)
+        result = save_pdf(settings.upload_directory, file.filename or "document.pdf", content)
+        set_document_status(result["document_id"], "uploaded", "PDF uploaded successfully.")
+        return {**result, "processing_status": "uploaded"}
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
 
@@ -68,7 +75,9 @@ def inspect_document(document_id: str) -> dict[str, object]:
 
     pdf_path = f"{settings.upload_directory}/{document_id}.pdf"
     try:
-        return inspect_pdf(pdf_path, settings.media_directory)
+        result = inspect_pdf(pdf_path, settings.media_directory)
+        set_document_status(document_id, "inspected", "PDF pages inspected.")
+        return result
     except FileNotFoundError as error:
         raise HTTPException(status_code=404, detail="Document not found.") from error
 
@@ -87,6 +96,7 @@ def describe_document_images(document_id: str) -> dict[str, object]:
         for image in page["images"]:
             image_path = f"{settings.media_directory}/{document_id}/images/{image['filename']}"
             image.update(describe_image(image_path))
+    set_document_status(document_id, "described", "Images and charts analyzed.")
     return inspection
 
 
@@ -110,7 +120,17 @@ def index_document(document_id: str) -> dict[str, object]:
     records_response = get_document_records(document_id)
     indexes[document_id] = VectorIndex.build(records_response["records"])
     indexes[document_id].save(index_path(document_id))
+    set_document_status(document_id, "ready", "Document is ready for questions.")
     return {"document_id": document_id, "record_count": records_response["record_count"], "status": "indexed"}
+
+
+@app.get("/api/documents/{document_id}/status")
+def get_document_status(document_id: str) -> dict[str, str]:
+    """Return the latest processing status for a document."""
+
+    if not Path(f"{settings.upload_directory}/{document_id}.pdf").exists():
+        raise HTTPException(status_code=404, detail="Document not found.")
+    return document_status.get(document_id, {"status": "uploaded", "message": "PDF uploaded successfully."})
 
 
 @app.get("/api/documents/{document_id}/search")

@@ -13,11 +13,13 @@ function App() {
   const [searching, setSearching] = useState(false);
   const [evaluation, setEvaluation] = useState(null);
   const [evaluating, setEvaluating] = useState(false);
+  const [processingStatus, setProcessingStatus] = useState("");
 
   async function uploadPdf(event) {
     const file = event.target.files?.[0];
     if (!file) return;
     setStatus("uploading");
+    setProcessingStatus("Uploading PDF...");
     setMessage("");
     setInspection(null);
     setAnswer(null);
@@ -40,6 +42,7 @@ function App() {
         throw new Error(inspection.detail || "Document inspection failed.");
       }
       setStatus("success");
+      setProcessingStatus("Inspecting pages and extracting content...");
       setDocumentId(result.document_id);
       setInspection(inspection);
       setMessage(`${result.filename} uploaded. ${inspection.page_count} page(s) inspected.`);
@@ -48,8 +51,10 @@ function App() {
         { method: "POST" },
       );
       if (!indexResponse.ok) throw new Error("Document indexing failed.");
+      setProcessingStatus("Ready for questions");
     } catch (error) {
       setStatus("error");
+      setProcessingStatus("Processing failed");
       setMessage(error.message);
     }
   }
@@ -218,6 +223,7 @@ function App() {
           <input type="file" accept="application/pdf,.pdf" onChange={uploadPdf} />
         </label>
         {message && <p className={`upload-message ${status}`}>{message}</p>}
+        {processingStatus && <p className={`processing-status ${status}`}>{processingStatus}</p>}
       </section>
     </main>
   );

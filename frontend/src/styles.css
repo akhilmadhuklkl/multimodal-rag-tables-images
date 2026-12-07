@@ -21,6 +21,8 @@ h2 { margin: 0 0 10px; }
 .upload-button input { display: none; }
 .upload-message { margin: 12px 0 0; color: #5264d8; font-size: 14px; }
 .upload-message.error { color: #bd3e57; }
+.processing-status { margin: 8px 0 0; color: #5264d8; font-size: 13px; font-weight: 700; }
+.processing-status.error { color: #bd3e57; }
 .inspection-panel { margin-top: 24px; padding: 32px; border: 1px solid #dfe4f0; border-radius: 22px; background: white; }
 .inspection-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .stat-chip { padding: 8px 12px; border-radius: 999px; color: #3e4dab; background: #eef0ff; font-size: 13px; font-weight: 700; }
