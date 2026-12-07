@@ -14,3 +14,11 @@ comparisons, and calculations.
 The API endpoint `POST /api/documents/{document_id}/evaluate` runs the benchmark
 against an indexed document and returns both the summary metrics and the result
 for every question.
+
+To create the local demo document, run:
+
+```powershell
+python scripts/create_demo_pdf.py
+```
+
+The generated PDF is intentionally ignored by Git because it is a local test artifact.
