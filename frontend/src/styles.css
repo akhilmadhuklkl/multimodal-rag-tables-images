@@ -68,6 +68,7 @@ td { padding: 10px; border: 1px solid #e0e4ee; text-align: left; }
 .answer-card { margin-top: 20px; padding: 20px; border-radius: 16px; color: white; background: #182456; }
 .answer-card .section-label { color: #cbd4ff; }
 .answer-text { margin: 0; line-height: 1.7; white-space: pre-wrap; }
+.copy-button { margin-top: 14px; border: 1px solid #6978d9; border-radius: 10px; padding: 8px 12px; color: white; background: transparent; font: inherit; font-size: 13px; cursor: pointer; }
 .answer-sources { margin: 14px 0 0; color: #cbd4ff; font-size: 13px; }
 .evaluation-button { margin-top: 14px; border: 1px solid #dfe4f0; border-radius: 12px; padding: 12px 16px; color: #5264d8; background: white; font: inherit; font-weight: 700; cursor: pointer; }
 .evaluation-button:disabled { cursor: wait; opacity: .65; }

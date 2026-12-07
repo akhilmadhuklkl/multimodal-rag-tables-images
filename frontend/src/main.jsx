@@ -10,6 +10,7 @@ function App() {
   const [question, setQuestion] = useState("");
   const [results, setResults] = useState([]);
   const [answer, setAnswer] = useState(null);
+  const [copied, setCopied] = useState(false);
   const [searching, setSearching] = useState(false);
   const [evaluation, setEvaluation] = useState(null);
   const [evaluating, setEvaluating] = useState(false);
@@ -86,6 +87,13 @@ function App() {
     setMessage("Document permanently deleted.");
     await refreshDocuments(true);
     } finally { setActionInProgress(""); }
+  }
+
+  async function copyAnswer() {
+    if (!answer?.answer) return;
+    await navigator.clipboard.writeText(answer.answer);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
   }
 
   useEffect(() => {
@@ -281,6 +289,7 @@ function App() {
             <article className="answer-card">
               <p className="section-label">GROUNDED ANSWER</p>
               <p className="answer-text">{answer.answer}</p>
+              <button className="copy-button" type="button" onClick={copyAnswer}>{copied ? "Copied" : "Copy answer"}</button>
               {answer.sources.length > 0 && <p className="answer-sources">Sources: {answer.sources.map((page) => `Page ${page}`).join(", ")}</p>}
             </article>
           )}
