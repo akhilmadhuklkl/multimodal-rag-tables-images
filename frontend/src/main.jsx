@@ -106,6 +106,17 @@ function App() {
   async function uploadPdf(event) {
     const file = event.target.files?.[0];
     if (!file) return;
+    const maxUploadBytes = 25 * 1024 * 1024;
+    if (!file.name.toLowerCase().endsWith(".pdf") || (file.type && file.type !== "application/pdf")) {
+      setStatus("error");
+      setMessage("Please choose a PDF file.");
+      return;
+    }
+    if (file.size > maxUploadBytes) {
+      setStatus("error");
+      setMessage("PDF files must be 25 MB or smaller.");
+      return;
+    }
     setStatus("uploading");
     setProcessingStatus("Uploading PDF...");
     setMessage("");

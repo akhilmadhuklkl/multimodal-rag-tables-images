@@ -24,7 +24,7 @@ Returns average timing metrics for inspection, indexing, search, and question an
 
 ### `POST /api/documents/upload`
 
-Uploads one PDF using multipart form data.
+Uploads one PDF using multipart form data. The application accepts PDF files up to 25 MB.
 
 ```powershell
 curl.exe -F "file=@data/demo/multimodal_demo_report.pdf" http://localhost:8000/api/documents/upload

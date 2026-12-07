@@ -45,6 +45,7 @@
 - Link retrieved evidence back to its source page in the UI (completed)
 - Show question-length guidance before API submission (completed)
 - Prevent blank question submissions in the UI (completed)
+- Validate PDF type and size before upload (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation
