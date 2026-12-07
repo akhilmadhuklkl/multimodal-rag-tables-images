@@ -59,6 +59,7 @@ td { padding: 10px; border: 1px solid #e0e4ee; text-align: left; }
 .search-panel { margin-top: 24px; padding: 32px; border: 1px solid #dfe4f0; border-radius: 22px; background: white; }
 .search-form { display: flex; gap: 10px; margin-top: 20px; }
 .search-form input { flex: 1; min-width: 0; border: 1px solid #dfe4f0; border-radius: 12px; padding: 14px; color: #182033; font: inherit; }
+.question-count { margin: 8px 2px 0; color: #687089; font-size: 12px; text-align: right; }
 .search-form button:disabled { cursor: wait; opacity: .65; }
 .search-results { display: grid; gap: 12px; margin-top: 24px; }
 .result-card { padding: 18px; border: 1px solid #e8ebf3; border-radius: 14px; background: #fafbfe; }

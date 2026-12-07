@@ -264,11 +264,13 @@ function App() {
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               placeholder="Example: What was the revenue in 2024?"
+              maxLength={500}
             />
             <button type="submit" disabled={searching}>
               {searching ? "Searching..." : "Search"}
             </button>
           </form>
+          <p className="question-count">{question.length}/500 characters</p>
           <button className="evaluation-button" type="button" onClick={evaluateDocument} disabled={evaluating}>
             {evaluating ? "Running benchmark..." : "Run evaluation benchmark"}
           </button>
