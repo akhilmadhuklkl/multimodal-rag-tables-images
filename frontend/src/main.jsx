@@ -140,7 +140,6 @@ function App() {
       if (!inspectionResponse.ok) {
         throw new Error(inspection.detail || "Document inspection failed.");
       }
-      setStatus("success");
       setProcessingStatus("Inspecting pages and extracting content...");
       setDocumentId(result.document_id);
       setInspection(inspection);
@@ -152,6 +151,7 @@ function App() {
       if (!indexResponse.ok) throw new Error("Document indexing failed.");
       const metricsResponse = await fetch("http://localhost:8000/api/metrics");
       if (metricsResponse.ok) setMetrics((await metricsResponse.json()).metrics);
+      setStatus("success");
       setProcessingStatus("Ready for questions");
       await refreshDocuments();
     } catch (error) {
@@ -355,7 +355,7 @@ function App() {
         </div>
         <label className="upload-button">
           {status === "uploading" ? "Uploading..." : "Choose PDF"}
-          <input type="file" accept="application/pdf,.pdf" onChange={uploadPdf} />
+          <input type="file" accept="application/pdf,.pdf" onChange={uploadPdf} disabled={status === "uploading"} />
         </label>
         {message && <p className={`upload-message ${status}`}>{message}</p>}
         {processingStatus && <p className={`processing-status ${status}`}>{processingStatus}</p>}
