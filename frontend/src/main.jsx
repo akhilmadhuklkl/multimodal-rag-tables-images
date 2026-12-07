@@ -42,6 +42,12 @@ function App() {
     }
   }
 
+  async function archiveDocument(documentId) {
+    const response = await fetch(`http://localhost:8000/api/documents/${documentId}/archive`, { method: "POST" });
+    if (!response.ok) return;
+    await refreshDocuments();
+  }
+
   useEffect(() => {
     refreshDocuments();
   }, []);
@@ -292,6 +298,7 @@ function App() {
                 <strong>{document.filename}</strong>
                 <span>{document.status}</span>
                 <button type="button" onClick={() => reopenDocument(document)}>Open</button>
+                <button type="button" className="archive-button" onClick={() => archiveDocument(document.document_id)}>Archive</button>
               </div>
             ))}
           </div>

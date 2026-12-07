@@ -17,3 +17,14 @@ def save_document(path: str | Path, document: dict[str, object]) -> None:
     documents = [item for item in load_documents(file_path) if item["document_id"] != document["document_id"]]
     documents.insert(0, document)
     file_path.write_text(json.dumps(documents, indent=2), encoding="utf-8")
+
+
+def archive_document(path: str | Path, document_id: str) -> bool:
+    """Mark a document archived without deleting its files."""
+    documents = load_documents(path)
+    for document in documents:
+        if document["document_id"] == document_id:
+            document["archived"] = True
+            save_document(path, document)
+            return True
+    return False

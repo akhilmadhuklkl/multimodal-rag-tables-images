@@ -14,7 +14,7 @@ from backend.evaluation import compare_summaries
 from backend.baseline import text_only_records
 from src.logging_config import configure_logging
 from src.metrics import measure, summarize_metrics
-from backend.document_store import load_documents, save_document
+from backend.document_store import archive_document, load_documents, save_document
 import json
 import logging
 from pathlib import Path
@@ -76,7 +76,15 @@ def health_check() -> dict[str, str]:
 @app.get("/api/documents")
 def list_documents() -> dict[str, object]:
     """List uploaded document metadata from the local registry."""
-    return {"documents": load_documents(settings.document_registry_path)}
+    return {"documents": [document for document in load_documents(settings.document_registry_path) if not document.get("archived", False)]}
+
+
+@app.post("/api/documents/{document_id}/archive")
+def archive_document_endpoint(document_id: str) -> dict[str, str]:
+    """Archive a document without deleting its PDF or index."""
+    if not archive_document(settings.document_registry_path, document_id):
+        raise HTTPException(status_code=404, detail="Document not found.")
+    return {"document_id": document_id, "status": "archived"}
 
 
 @app.get("/api/documents/{document_id}/workspace")
