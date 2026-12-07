@@ -32,6 +32,7 @@ history management, and custom UI.
 
 See [`docs/roadmap.md`](docs/roadmap.md) for the learning plan and
 [`docs/development.md`](docs/development.md) for complete local setup instructions.
+See [`docs/api.md`](docs/api.md) for endpoint documentation and examples.
 
 GitHub Actions runs the Python tests and frontend build automatically on pushes and pull requests.
 
