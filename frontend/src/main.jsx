@@ -9,6 +9,7 @@ function App() {
   const [documentId, setDocumentId] = useState("");
   const [question, setQuestion] = useState("");
   const [results, setResults] = useState([]);
+  const [searched, setSearched] = useState(false);
   const [answer, setAnswer] = useState(null);
   const [copied, setCopied] = useState(false);
   const [searching, setSearching] = useState(false);
@@ -49,6 +50,7 @@ function App() {
       setMessage(`${document.filename} reopened.`);
       setAnswer(null);
       setResults([]);
+      setSearched(false);
     } catch (error) {
       setStatus("error");
       setProcessingStatus("Could not reopen document");
@@ -123,6 +125,7 @@ function App() {
     setInspection(null);
     setAnswer(null);
     setResults([]);
+    setSearched(false);
     const formData = new FormData();
     formData.append("file", file);
     try {
@@ -178,6 +181,7 @@ function App() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Search failed.");
       setResults(result.results);
+      setSearched(true);
       setAnswer(result);
       const metricsResponse = await fetch("http://localhost:8000/api/metrics");
       if (metricsResponse.ok) setMetrics((await metricsResponse.json()).metrics);
@@ -302,6 +306,9 @@ function App() {
                 </article>
               ))}
             </div>
+          )}
+          {searched && results.length === 0 && (
+            <p className="empty-results">No matching evidence was found for this question.</p>
           )}
           {answer && (
             <article className="answer-card">

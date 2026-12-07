@@ -48,6 +48,7 @@
 - Validate PDF type and size before upload (completed)
 - Prevent duplicate uploads while processing (completed)
 - Reject whitespace-only API questions (completed)
+- Explain empty retrieval results in the custom UI (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation
