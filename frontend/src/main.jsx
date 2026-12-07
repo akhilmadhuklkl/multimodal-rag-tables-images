@@ -14,6 +14,7 @@ function App() {
   const [evaluation, setEvaluation] = useState(null);
   const [evaluating, setEvaluating] = useState(false);
   const [processingStatus, setProcessingStatus] = useState("");
+  const [metrics, setMetrics] = useState([]);
 
   async function uploadPdf(event) {
     const file = event.target.files?.[0];
@@ -51,6 +52,8 @@ function App() {
         { method: "POST" },
       );
       if (!indexResponse.ok) throw new Error("Document indexing failed.");
+      const metricsResponse = await fetch("http://localhost:8000/api/metrics");
+      if (metricsResponse.ok) setMetrics((await metricsResponse.json()).metrics);
       setProcessingStatus("Ready for questions");
     } catch (error) {
       setStatus("error");
@@ -72,6 +75,8 @@ function App() {
       if (!response.ok) throw new Error(result.detail || "Search failed.");
       setResults(result.results);
       setAnswer(result);
+      const metricsResponse = await fetch("http://localhost:8000/api/metrics");
+      if (metricsResponse.ok) setMetrics((await metricsResponse.json()).metrics);
     } catch (error) {
       setMessage(error.message);
       setStatus("error");
@@ -202,6 +207,19 @@ function App() {
                   <div className="evaluation-row" key={result.id}>
                     <span>{result.id}</span>
                     <span>{result.answer_match ? "Answer ✓" : "Answer ✕"} · {result.source_match ? "Source ✓" : "Source ✕"}</span>
+                  </div>
+                ))}
+              </div>
+            </article>
+          )}
+          {metrics.length > 0 && (
+            <article className="metrics-card">
+              <p className="section-label">PERFORMANCE</p>
+              <div className="metrics-list">
+                {metrics.map((metric) => (
+                  <div className="metric-row" key={metric.operation}>
+                    <span>{metric.operation.replaceAll("_", " ")}</span>
+                    <span>{metric.average_ms} ms average · {metric.count} run(s)</span>
                   </div>
                 ))}
               </div>
