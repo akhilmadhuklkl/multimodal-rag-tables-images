@@ -6,6 +6,10 @@ function App() {
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
   const [inspection, setInspection] = useState(null);
+  const [documentId, setDocumentId] = useState("");
+  const [question, setQuestion] = useState("");
+  const [results, setResults] = useState([]);
+  const [searching, setSearching] = useState(false);
 
   async function uploadPdf(event) {
     const file = event.target.files?.[0];
@@ -31,11 +35,36 @@ function App() {
         throw new Error(inspection.detail || "Document inspection failed.");
       }
       setStatus("success");
+      setDocumentId(result.document_id);
       setInspection(inspection);
       setMessage(`${result.filename} uploaded. ${inspection.page_count} page(s) inspected.`);
+      const indexResponse = await fetch(
+        `http://localhost:8000/api/documents/${result.document_id}/index`,
+        { method: "POST" },
+      );
+      if (!indexResponse.ok) throw new Error("Document indexing failed.");
     } catch (error) {
       setStatus("error");
       setMessage(error.message);
+    }
+  }
+
+  async function searchDocument(event) {
+    event.preventDefault();
+    if (!documentId || !question.trim()) return;
+    setSearching(true);
+    try {
+      const response = await fetch(
+        `http://localhost:8000/api/documents/${documentId}/search?q=${encodeURIComponent(question)}`,
+      );
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || "Search failed.");
+      setResults(result.results);
+    } catch (error) {
+      setMessage(error.message);
+      setStatus("error");
+    } finally {
+      setSearching(false);
     }
   }
 
@@ -94,6 +123,35 @@ function App() {
               </article>
             ))}
           </div>
+        </section>
+      )}
+      {documentId && (
+        <section className="search-panel">
+          <p className="section-label">DOCUMENT SEARCH</p>
+          <h2>Ask about this document</h2>
+          <form className="search-form" onSubmit={searchDocument}>
+            <input
+              value={question}
+              onChange={(event) => setQuestion(event.target.value)}
+              placeholder="Example: What was the revenue in 2024?"
+            />
+            <button type="submit" disabled={searching}>
+              {searching ? "Searching..." : "Search"}
+            </button>
+          </form>
+          {results.length > 0 && (
+            <div className="search-results">
+              {results.map((result) => (
+                <article className="result-card" key={result.record_id}>
+                  <div className="result-meta">
+                    <strong>{result.content_type.toUpperCase()}</strong>
+                    <span>Page {result.page_number} · Score {result.score}</span>
+                  </div>
+                  <p>{result.content}</p>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
       )}
       <section className="workspace-card">
