@@ -44,16 +44,23 @@ def processing_error(document_id: str, error: Exception) -> HTTPException:
     return HTTPException(status_code=500, detail=message)
 
 
+def safe_document_id(document_id: str) -> str:
+    try:
+        return validate_document_id(document_id)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail="Invalid document ID.") from error
+
+
 def index_path(document_id: str) -> Path:
-    return Path(settings.vector_store_path) / f"{validate_document_id(document_id)}.pkl"
+    return Path(settings.vector_store_path) / f"{safe_document_id(document_id)}.pkl"
 
 
 def document_pdf_path(document_id: str) -> Path:
-    return Path(settings.upload_directory) / f"{validate_document_id(document_id)}.pdf"
+    return Path(settings.upload_directory) / f"{safe_document_id(document_id)}.pdf"
 
 
 def get_index(document_id: str) -> VectorIndex | None:
-    document_id = validate_document_id(document_id)
+    document_id = safe_document_id(document_id)
     if document_id in indexes:
         return indexes[document_id]
     path = index_path(document_id)
@@ -116,7 +123,7 @@ def delete_document_endpoint(document_id: str) -> dict[str, str]:
         raise HTTPException(status_code=409, detail="Archive the document before deleting it.")
     delete_document(settings.document_registry_path, document_id)
     document_pdf_path(document_id).unlink(missing_ok=True)
-    shutil.rmtree(Path(settings.media_directory) / validate_document_id(document_id), ignore_errors=True)
+    shutil.rmtree(Path(settings.media_directory) / safe_document_id(document_id), ignore_errors=True)
     index_path(document_id).unlink(missing_ok=True)
     indexes.pop(document_id, None)
     document_status.pop(document_id, None)

@@ -1,6 +1,8 @@
 import pytest
 
 from backend.security import validate_document_id
+from fastapi.testclient import TestClient
+from backend.main import app
 
 
 def test_validate_document_id_accepts_uuid():
@@ -11,3 +13,10 @@ def test_validate_document_id_accepts_uuid():
 def test_validate_document_id_rejects_path_like_input():
     with pytest.raises(ValueError, match="Invalid document ID"):
         validate_document_id("..\\secret")
+
+
+def test_invalid_document_id_returns_client_error():
+    response = TestClient(app).get("/api/documents/not-a-uuid/status")
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Invalid document ID."
