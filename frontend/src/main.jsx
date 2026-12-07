@@ -218,7 +218,7 @@ function App() {
           </div>
           <div className="page-list">
             {inspection.pages.map((page) => (
-              <article className="page-card" key={page.page_number}>
+              <article className="page-card" id={`source-page-${page.page_number}`} key={page.page_number}>
                 <div className="page-heading">
                   <strong>Page {page.page_number}</strong>
                   <span>{page.table_count} table(s) · {page.image_count} image(s) · {page.ocr_used ? "OCR" : "Text"}</span>
@@ -278,7 +278,7 @@ function App() {
                 <article className="result-card" key={result.record_id}>
                   <div className="result-meta">
                     <strong>{result.content_type.toUpperCase()}</strong>
-                    <span>Page {result.page_number} · Score {result.score}</span>
+                    <span>Page {result.page_number} · Score {result.score} · <a href={`#source-page-${result.page_number}`}>View source</a></span>
                   </div>
                   <p>{result.content}</p>
                 </article>

@@ -64,6 +64,8 @@ td { padding: 10px; border: 1px solid #e0e4ee; text-align: left; }
 .result-card { padding: 18px; border: 1px solid #e8ebf3; border-radius: 14px; background: #fafbfe; }
 .result-meta { display: flex; justify-content: space-between; gap: 12px; color: #5264d8; font-size: 12px; }
 .result-meta span { color: #687089; }
+.result-meta a { color: #5264d8; font-weight: 700; text-decoration: none; }
+.result-meta a:hover { text-decoration: underline; }
 .result-card p { margin: 10px 0 0; color: #4f5a72; line-height: 1.6; white-space: pre-wrap; }
 .answer-card { margin-top: 20px; padding: 20px; border-radius: 16px; color: white; background: #182456; }
 .answer-card .section-label { color: #cbd4ff; }

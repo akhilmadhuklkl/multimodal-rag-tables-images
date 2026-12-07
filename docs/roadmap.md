@@ -42,6 +42,7 @@
 - Pass original tables or images when needed
 - Return source page references
 - Allow users to copy grounded answers from the custom UI (completed)
+- Link retrieved evidence back to its source page in the UI (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation
