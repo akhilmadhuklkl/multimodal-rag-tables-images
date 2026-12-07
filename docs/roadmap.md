@@ -27,6 +27,7 @@
 - Track document-processing status from upload to ready (completed)
 - Capture processing failures with user-readable details (completed)
 - Add safe structured backend logging (completed)
+- Measure processing and question-answering time (completed baseline)
 
 ## Milestone 4: Question answering
 

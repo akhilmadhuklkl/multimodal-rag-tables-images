@@ -13,6 +13,7 @@ from backend.evaluation import run_evaluation
 from backend.evaluation import compare_summaries
 from backend.baseline import text_only_records
 from src.logging_config import configure_logging
+from src.metrics import measure, summarize_metrics
 import json
 import logging
 from pathlib import Path
@@ -86,7 +87,8 @@ def inspect_document(document_id: str) -> dict[str, object]:
 
     pdf_path = f"{settings.upload_directory}/{document_id}.pdf"
     try:
-        result = inspect_pdf(pdf_path, settings.media_directory)
+        with measure("pdf_inspection"):
+            result = inspect_pdf(pdf_path, settings.media_directory)
         set_document_status(document_id, "inspected", "PDF pages inspected.")
         logger.info("document_inspected", extra={"event_data": {"document_id": document_id, "page_count": result["page_count"]}})
         return result
@@ -137,10 +139,11 @@ def get_document_records(document_id: str) -> dict[str, object]:
 def index_document(document_id: str) -> dict[str, object]:
     """Build a local vector index for one uploaded document."""
 
-    records_response = get_document_records(document_id)
     try:
-        indexes[document_id] = VectorIndex.build(records_response["records"])
-        indexes[document_id].save(index_path(document_id))
+        with measure("indexing"):
+            records_response = get_document_records(document_id)
+            indexes[document_id] = VectorIndex.build(records_response["records"])
+            indexes[document_id].save(index_path(document_id))
     except Exception as error:
         raise processing_error(document_id, error) from error
     set_document_status(document_id, "ready", "Document is ready for questions.")
@@ -157,6 +160,12 @@ def get_document_status(document_id: str) -> dict[str, str]:
     return document_status.get(document_id, {"status": "uploaded", "message": "PDF uploaded successfully."})
 
 
+@app.get("/api/metrics")
+def get_metrics() -> dict[str, object]:
+    """Return aggregate processing-time metrics."""
+    return {"metrics": summarize_metrics()}
+
+
 @app.get("/api/documents/{document_id}/search")
 def search_document(document_id: str, q: str, limit: int = 5) -> dict[str, object]:
     """Search indexed document records by meaning and return provenance."""
@@ -164,7 +173,9 @@ def search_document(document_id: str, q: str, limit: int = 5) -> dict[str, objec
     index = get_index(document_id)
     if index is None:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")
-    return {"query": q, "results": index.search(q, min(max(limit, 1), 20))}
+    with measure("search"):
+        results = index.search(q, min(max(limit, 1), 20))
+    return {"query": q, "results": results}
 
 
 @app.post("/api/documents/{document_id}/ask")
@@ -174,8 +185,10 @@ def ask_document(document_id: str, q: str, limit: int = 5) -> dict[str, object]:
     index = get_index(document_id)
     if index is None:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")
-    retrieved = index.search(q, min(max(limit, 1), 8))
-    return {"query": q, "retrieved": retrieved, **generate_answer(q, retrieved)}
+    with measure("question_answering"):
+        retrieved = index.search(q, min(max(limit, 1), 8))
+        answer = generate_answer(q, retrieved)
+    return {"query": q, "retrieved": retrieved, **answer}
 
 
 @app.post("/api/documents/{document_id}/evaluate")
