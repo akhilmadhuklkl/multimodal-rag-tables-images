@@ -13,6 +13,9 @@ body { margin: 0; }
 .eyebrow, .section-label { margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: .14em; }
 h1 { margin: 0; font-size: clamp(42px, 8vw, 82px); line-height: .95; }
 .subtitle { max-width: 520px; margin: 24px 0 0; font-size: 18px; color: #cbd4ff; }
+.quick-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.quick-nav a { padding: 8px 12px; border: 1px solid #5264d8; border-radius: 999px; color: #e4e8ff; font-size: 13px; text-decoration: none; }
+.quick-nav a:hover { background: #2a397a; }
 .workspace-card { display: flex; justify-content: space-between; gap: 24px; align-items: center; margin-top: 24px; padding: 32px; border: 1px solid #dfe4f0; border-radius: 22px; background: white; }
 .section-label { color: #5c6ac4; }
 h2 { margin: 0 0 10px; }

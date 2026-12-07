@@ -108,9 +108,15 @@ function App() {
         <p className="subtitle">
           Ask grounded questions about PDFs, tables, charts, and images.
         </p>
+        <nav className="quick-nav" aria-label="Workspace sections">
+          <a href="#document">Document</a>
+          <a href="#questions">Questions</a>
+          <a href="#evaluation">Evaluation</a>
+          <a href="#performance">Performance</a>
+        </nav>
       </section>
       {inspection && (
-        <section className="inspection-panel">
+        <section className="inspection-panel" id="document">
           <div className="inspection-header">
             <div>
               <p className="section-label">DOCUMENT INSPECTION</p>
@@ -158,7 +164,7 @@ function App() {
         </section>
       )}
       {documentId && (
-        <section className="search-panel">
+        <section className="search-panel" id="questions">
           <p className="section-label">DOCUMENT SEARCH</p>
           <h2>Ask about this document</h2>
           <form className="search-form" onSubmit={searchDocument}>
@@ -195,7 +201,7 @@ function App() {
             </article>
           )}
           {evaluation && (
-            <article className="evaluation-card">
+            <article className="evaluation-card" id="evaluation">
               <p className="section-label">EVALUATION REPORT</p>
               <div className="metric-grid">
                 <div><strong>{evaluation.multimodal.summary.answer_accuracy}%</strong><span>Multimodal accuracy</span></div>
@@ -213,7 +219,7 @@ function App() {
             </article>
           )}
           {metrics.length > 0 && (
-            <article className="metrics-card">
+            <article className="metrics-card" id="performance">
               <p className="section-label">PERFORMANCE</p>
               <div className="metrics-list">
                 {metrics.map((metric) => (
