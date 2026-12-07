@@ -18,6 +18,20 @@ from pathlib import Path
 
 settings = get_settings()
 indexes: dict[str, VectorIndex] = {}
+
+
+def index_path(document_id: str) -> Path:
+    return Path(settings.vector_store_path) / f"{document_id}.pkl"
+
+
+def get_index(document_id: str) -> VectorIndex | None:
+    if document_id in indexes:
+        return indexes[document_id]
+    path = index_path(document_id)
+    if not path.exists():
+        return None
+    indexes[document_id] = VectorIndex.load(path)
+    return indexes[document_id]
 app = FastAPI(title=settings.app_name, version="0.1.0")
 app.mount("/media", StaticFiles(directory=settings.media_directory, check_dir=False), name="media")
 
@@ -95,6 +109,7 @@ def index_document(document_id: str) -> dict[str, object]:
 
     records_response = get_document_records(document_id)
     indexes[document_id] = VectorIndex.build(records_response["records"])
+    indexes[document_id].save(index_path(document_id))
     return {"document_id": document_id, "record_count": records_response["record_count"], "status": "indexed"}
 
 
@@ -102,7 +117,7 @@ def index_document(document_id: str) -> dict[str, object]:
 def search_document(document_id: str, q: str, limit: int = 5) -> dict[str, object]:
     """Search indexed document records by meaning and return provenance."""
 
-    index = indexes.get(document_id)
+    index = get_index(document_id)
     if index is None:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")
     return {"query": q, "results": index.search(q, min(max(limit, 1), 20))}
@@ -112,7 +127,7 @@ def search_document(document_id: str, q: str, limit: int = 5) -> dict[str, objec
 def ask_document(document_id: str, q: str, limit: int = 5) -> dict[str, object]:
     """Retrieve evidence and generate a grounded answer."""
 
-    index = indexes.get(document_id)
+    index = get_index(document_id)
     if index is None:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")
     retrieved = index.search(q, min(max(limit, 1), 8))
@@ -123,7 +138,7 @@ def ask_document(document_id: str, q: str, limit: int = 5) -> dict[str, object]:
 def evaluate_document(document_id: str) -> dict[str, object]:
     """Run the starter benchmark against an indexed document."""
 
-    index = indexes.get(document_id)
+    index = get_index(document_id)
     if index is None:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")
     questions_path = Path(__file__).parent.parent / "evaluation" / "questions.json"

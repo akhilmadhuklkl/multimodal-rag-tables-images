@@ -23,6 +23,7 @@
 - Add deterministic numerical hints for table questions (completed initial version)
 - Generate image and chart descriptions
 - Store embeddings and metadata
+- Persist local indexes across backend restarts (completed baseline version)
 
 ## Milestone 4: Question answering
 

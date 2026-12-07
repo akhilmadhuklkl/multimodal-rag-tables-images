@@ -24,5 +24,5 @@ def get_settings() -> Settings:
         vector_store_path=os.getenv("VECTOR_STORE_PATH", "chroma_db"),
         upload_directory=os.getenv("UPLOAD_DIRECTORY", "data/raw"),
         media_directory=os.getenv("MEDIA_DIRECTORY", "data/processed"),
-        vision_model=os.getenv("VISION_MODEL", "gpt-4o-mini"),
+        vision_model=os.getenv("VISION_MODEL", "gemini-3.5-flash-lite"),
     )

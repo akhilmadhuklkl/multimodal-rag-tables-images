@@ -1,6 +1,8 @@
 """Local TF-IDF vector index used as the first retrieval baseline."""
 
 from dataclasses import dataclass
+from pathlib import Path
+import pickle
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -38,3 +40,19 @@ class VectorIndex:
             result["score"] = round(score, 4)
             results.append(result)
         return results
+
+    def save(self, path: str | Path) -> None:
+        """Persist the vectorizer, matrix, and records locally."""
+        destination = Path(path)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with destination.open("wb") as file:
+            pickle.dump(self, file)
+
+    @classmethod
+    def load(cls, path: str | Path) -> "VectorIndex":
+        """Load a previously persisted index."""
+        with Path(path).open("rb") as file:
+            index = pickle.load(file)
+        if not isinstance(index, cls):
+            raise ValueError("Invalid vector index file.")
+        return index
