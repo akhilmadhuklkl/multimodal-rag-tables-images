@@ -45,20 +45,23 @@ function App() {
 
   async function archiveDocument(documentId) {
     const response = await fetch(`http://localhost:8000/api/documents/${documentId}/archive`, { method: "POST" });
-    if (!response.ok) return;
+    if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not archive document."); return; }
+    setMessage("Document archived.");
     await refreshDocuments();
   }
 
   async function restoreDocument(documentId) {
     const response = await fetch(`http://localhost:8000/api/documents/${documentId}/restore`, { method: "POST" });
-    if (!response.ok) return;
+    if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not restore document."); return; }
+    setMessage("Document restored.");
     await refreshDocuments(true);
   }
 
   async function deleteDocument(documentId) {
     if (!window.confirm("Permanently delete this archived document and its local files?")) return;
     const response = await fetch(`http://localhost:8000/api/documents/${documentId}`, { method: "DELETE" });
-    if (!response.ok) return;
+    if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not delete document."); return; }
+    setMessage("Document permanently deleted.");
     await refreshDocuments(true);
   }
 
@@ -166,6 +169,7 @@ function App() {
           <a href="#performance">Performance</a>
         </nav>
       </section>
+      {status === "error" && message && <div className="error-banner" role="alert">{message}</div>}
       {inspection && (
         <section className="inspection-panel" id="document">
           <div className="inspection-header">
