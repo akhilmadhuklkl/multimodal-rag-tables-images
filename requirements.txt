@@ -6,7 +6,7 @@ python-multipart
 python-dotenv
 pillow
 pytesseract
-openai
+google-genai
 pytest
 
 # Add the selected embedding, vector database, and vision-model packages

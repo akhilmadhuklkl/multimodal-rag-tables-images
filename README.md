@@ -45,3 +45,7 @@ npm run dev
 ```
 
 Copy `.env.example` to `.env` when local configuration is needed. Do not commit secrets or private PDFs.
+
+For optional image and chart descriptions, create a free-tier Gemini API key in
+[Google AI Studio](https://aistudio.google.com/app/apikey), place it in `.env` as
+`GEMINI_API_KEY`, and keep the key private.

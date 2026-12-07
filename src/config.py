@@ -13,7 +13,7 @@ class Settings:
     vector_store_path: str = "chroma_db"
     upload_directory: str = "data/raw"
     media_directory: str = "data/processed"
-    vision_model: str = "gpt-4o-mini"
+    vision_model: str = "gemini-2.5-flash"
 
 
 def get_settings() -> Settings:
