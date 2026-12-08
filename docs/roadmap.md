@@ -58,6 +58,7 @@
 - Recover simple text tables when native detection is unavailable (completed)
 - Add deterministic year lookup and change calculations (completed)
 - Preserve verified calculations in final answers (completed)
+- Show source-accuracy metrics in the evaluation UI (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation
