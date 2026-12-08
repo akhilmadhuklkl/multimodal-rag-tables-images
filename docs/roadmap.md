@@ -61,6 +61,7 @@
 - Show source-accuracy metrics in the evaluation UI (completed)
 - Show source-accuracy improvement in the evaluation UI (completed)
 - Allow evaluation reports to be downloaded as JSON (completed)
+- Timestamp evaluation reports for run comparison (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation

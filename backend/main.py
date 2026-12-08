@@ -19,6 +19,7 @@ from backend.security import validate_document_id
 import shutil
 import json
 import logging
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -284,6 +285,7 @@ def evaluate_document(document_id: str) -> dict[str, object]:
     multimodal_report = run_evaluation(index, questions, generate_answer)
     baseline_report = run_evaluation(VectorIndex.build(text_only_records(records)), questions, generate_answer)
     return {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
         "multimodal": multimodal_report,
         "text_only_baseline": baseline_report,
         "improvement": compare_summaries(multimodal_report["summary"], baseline_report["summary"]),
