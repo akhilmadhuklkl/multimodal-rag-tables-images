@@ -233,7 +233,7 @@ function App() {
       setProcessingStatus("Inspecting pages and extracting content...");
       setDocumentId(result.document_id);
       setInspection(inspection);
-      setMessage(`${result.filename} uploaded. ${inspection.page_count} page(s) inspected.`);
+      setMessage(`${result.filename} ${result.duplicate ? "already exists and was reused" : "uploaded"}. ${inspection.page_count} page(s) inspected.`);
       const indexResponse = await fetch(
         `${API_BASE_URL}/api/documents/${result.document_id}/index`,
         { method: "POST" },
