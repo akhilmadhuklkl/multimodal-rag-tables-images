@@ -78,6 +78,7 @@
 - Combine TF-IDF similarity with exact-term overlap for stronger local retrieval (completed)
 - Strengthen chart and figure vision descriptions (completed)
 - Preview retrieved image evidence in the custom UI (completed)
+- Run vision description during demo evaluation (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation

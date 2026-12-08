@@ -50,6 +50,9 @@ python scripts/create_demo_pdf.py
 python scripts/run_demo_evaluation.py
 ```
 
+The demo runner performs image description before indexing so its benchmark
+matches the multimodal workflow used by the application UI.
+
 ## 6. Run checks
 
 ```powershell

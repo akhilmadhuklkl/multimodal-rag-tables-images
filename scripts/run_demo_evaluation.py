@@ -28,6 +28,8 @@ def main() -> None:
     upload.raise_for_status()
     document_id = upload.json()["document_id"]
     try:
+        described = client.post(f"/api/documents/{document_id}/describe-images")
+        described.raise_for_status()
         indexed = client.post(f"/api/documents/{document_id}/index")
         indexed.raise_for_status()
         report = client.post(f"/api/documents/{document_id}/evaluate")
