@@ -17,4 +17,5 @@ def test_save_pdf_returns_document_metadata(tmp_path):
 
     assert result["filename"] == "annual report.pdf"
     assert result["size_bytes"] == len(b"%PDF-1.7 sample")
+    assert len(result["sha256"]) == 64
     assert (tmp_path / f"{result['document_id']}.pdf").exists()

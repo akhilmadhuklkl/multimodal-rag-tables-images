@@ -20,6 +20,7 @@ import shutil
 import json
 import logging
 import uuid
+import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -188,6 +189,10 @@ async def upload_document(file: UploadFile = File(...)) -> dict[str, str | int]:
 
     try:
         content = await file.read()
+        checksum = hashlib.sha256(content).hexdigest()
+        for existing in load_documents(settings.document_registry_path):
+            if existing.get("sha256") == checksum:
+                return {**existing, "duplicate": True, "processing_status": existing.get("status", "uploaded")}
         result = save_pdf(settings.upload_directory, file.filename or "document.pdf", content)
         set_document_status(result["document_id"], "uploaded", "PDF uploaded successfully.")
         save_document(settings.document_registry_path, {"document_id": result["document_id"], "filename": result["filename"], "size_bytes": result["size_bytes"], "status": "uploaded", "message": "PDF uploaded successfully."})

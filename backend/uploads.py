@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from uuid import uuid4
+import hashlib
 
 
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
@@ -33,5 +34,6 @@ def save_pdf(upload_directory: str, filename: str, content: bytes) -> dict[str, 
         "document_id": document_id,
         "filename": Path(filename).name,
         "size_bytes": len(content),
+        "sha256": hashlib.sha256(content).hexdigest(),
         "path": str(stored_path),
     }
