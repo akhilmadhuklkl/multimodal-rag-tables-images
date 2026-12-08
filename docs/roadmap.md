@@ -59,6 +59,7 @@
 - Add deterministic year lookup and change calculations (completed)
 - Preserve verified calculations in final answers (completed)
 - Show source-accuracy metrics in the evaluation UI (completed)
+- Show source-accuracy improvement in the evaluation UI (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation

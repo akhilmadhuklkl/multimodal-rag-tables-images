@@ -333,6 +333,7 @@ function App() {
                 <div><strong>+{evaluation.improvement.answer_accuracy_delta}%</strong><span>Improvement</span></div>
                 <div><strong>{evaluation.multimodal.summary.source_accuracy}%</strong><span>Multimodal source accuracy</span></div>
                 <div><strong>{evaluation.text_only_baseline.summary.source_accuracy}%</strong><span>Text-only source accuracy</span></div>
+                <div><strong>+{evaluation.improvement.source_accuracy_delta}%</strong><span>Source improvement</span></div>
               </div>
               <div className="evaluation-results">
                 {evaluation.multimodal.results.map((result) => (
