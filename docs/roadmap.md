@@ -99,6 +99,7 @@
 - Prepare portfolio and interview explanation (completed)
 - Detect duplicate PDF uploads with SHA-256 checksums (completed)
 - Explain duplicate PDF reuse in the upload UI (completed)
+- Download original PDFs from document history (completed)
 - Make CORS origins configurable for security (completed)
 - Strengthen chart and figure vision descriptions (completed)
 - Preview retrieved image evidence in the custom UI (completed)

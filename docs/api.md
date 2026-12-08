@@ -30,6 +30,10 @@ Sets or clears a document's favorite marker in the local history registry.
 
 Replaces a document's comma-separated history tags.
 
+### `GET /api/documents/{document_id}/download`
+
+Downloads the original uploaded PDF after validating its document identifier.
+
 ### `GET /api/metrics`
 
 Returns average timing metrics for inspection, indexing, search, and question answering.

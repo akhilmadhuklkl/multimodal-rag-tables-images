@@ -1,6 +1,7 @@
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
 from src.config import get_settings
 from backend.pdf_parser import inspect_pdf
@@ -181,6 +182,16 @@ def restore_document_workspace(document_id: str) -> dict[str, object]:
         raise HTTPException(status_code=409, detail="No saved index exists for this document.")
     inspection = inspect_document(document_id)
     return {"document_id": document_id, "inspection": inspection, "status": "ready"}
+
+
+@app.get("/api/documents/{document_id}/download")
+def download_document(document_id: str):
+    """Download the original uploaded PDF for a document."""
+
+    pdf_path = document_pdf_path(document_id)
+    if not pdf_path.exists():
+        raise HTTPException(status_code=404, detail="Document not found.")
+    return FileResponse(pdf_path, media_type="application/pdf", filename=pdf_path.name)
 
 
 @app.post("/api/documents/upload")
