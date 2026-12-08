@@ -49,6 +49,7 @@
 - Prevent duplicate uploads while processing (completed)
 - Reject whitespace-only API questions (completed)
 - Explain empty retrieval results in the custom UI (completed)
+- Cover saved-index workspace reopening in the end-to-end test (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation

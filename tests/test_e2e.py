@@ -43,4 +43,7 @@ def test_document_flow_uploads_inspects_indexes_searches_and_answers(monkeypatch
     assert answer.json()["status"] == "retrieval_only"
 
     indexes.pop(document_id, None)
+    workspace = client.get(f"/api/documents/{document_id}/workspace")
+    assert workspace.status_code == 200
+    assert workspace.json()["status"] == "ready"
     stored_path.unlink(missing_ok=True)
