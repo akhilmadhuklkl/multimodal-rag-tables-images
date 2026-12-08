@@ -65,6 +65,18 @@ def set_favorite(path: str | Path, document_id: str, favorite: bool) -> bool:
     return False
 
 
+def set_tags(path: str | Path, document_id: str, tags: list[str]) -> bool:
+    """Replace a document's normalized tag list."""
+
+    documents = load_documents(path)
+    for document in documents:
+        if document["document_id"] == document_id:
+            document["tags"] = tags
+            save_document(path, document)
+            return True
+    return False
+
+
 def delete_document(path: str | Path, document_id: str) -> dict[str, object] | None:
     """Remove one document from the registry and return its metadata."""
     documents = load_documents(path)

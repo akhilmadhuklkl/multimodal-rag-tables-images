@@ -44,6 +44,7 @@ h2 { margin: 0 0 10px; }
 .history-table td:first-child small { margin-top: 4px; color: #8790a5; font-size: 12px; }
 .document-status { color: #5264d8; font-size: 13px; text-transform: capitalize; }
 .document-status.archived { color: #a06b2d; }
+.tag-list { color: #687089; font-size: 12px; }
 .history-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .table-action { border: 1px solid #dfe4f0; border-radius: 8px; padding: 7px 10px; color: #5264d8; background: white; font: inherit; font-size: 12px; cursor: pointer; }
 .table-action:hover { background: #f2f4ff; }

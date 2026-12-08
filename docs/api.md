@@ -24,6 +24,10 @@ Updates a document's display name without changing its UUID, PDF, media, or save
 
 Sets or clears a document's favorite marker in the local history registry.
 
+### `POST /api/documents/{document_id}/tags?tags=finance,research`
+
+Replaces a document's comma-separated history tags.
+
 ### `GET /api/metrics`
 
 Returns average timing metrics for inspection, indexing, search, and question answering.
