@@ -370,6 +370,10 @@ function App() {
                   <div className="evaluation-row" key={result.id}>
                     <span><strong>{result.id}</strong> · {result.question} · Expected: {result.expected_answer}</span>
                     <span>Expected Page {result.expected_page} · {result.answer_match ? "Answer ✓" : "Answer ✕"} · {result.source_match ? "Source ✓" : "Source ✕"}</span>
+                    <details className="evaluation-detail">
+                      <summary>View generated answer</summary>
+                      <p>{result.answer}</p>
+                    </details>
                   </div>
                 ))}
               </div>

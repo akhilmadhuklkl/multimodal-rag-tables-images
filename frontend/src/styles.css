@@ -86,6 +86,9 @@ td { padding: 10px; border: 1px solid #e0e4ee; text-align: left; }
 .metric-grid span { margin-top: 4px; color: #687089; font-size: 12px; }
 .evaluation-results { margin-top: 16px; }
 .evaluation-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e1e5f1; color: #4f5a72; font-size: 13px; }
+.evaluation-detail { flex-basis: 100%; color: #687089; }
+.evaluation-detail summary { cursor: pointer; color: #5264d8; }
+.evaluation-detail p { margin: 8px 0 0; white-space: pre-wrap; }
 .metrics-card { margin-top: 20px; padding: 20px; border: 1px solid #dfe4f0; border-radius: 16px; background: white; }
 .metrics-list { display: grid; gap: 8px; }
 .metric-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #edf0f6; color: #4f5a72; font-size: 13px; text-transform: capitalize; }
