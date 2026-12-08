@@ -481,24 +481,28 @@ function App() {
         {documents.length === 0 ? (
           <p className="muted">Uploaded documents will appear here.</p>
         ) : (
-          <div className="history-list">
-            {documents.map((document) => (
-              <div className="history-row" key={document.document_id}>
-                <strong>{document.display_name || document.filename}</strong>
-                <span>{document.status}</span>
-                <button type="button" disabled={Boolean(actionInProgress)} onClick={() => toggleFavorite(document)}>{document.favorite ? "★ Favorite" : "☆ Favorite"}</button>
-                {!document.archived && <button type="button" disabled={Boolean(actionInProgress)} onClick={() => reopenDocument(document)}>{actionInProgress === `open-${document.document_id}` ? "Opening..." : "Open"}</button>}
-                {!document.archived && <button type="button" disabled={Boolean(actionInProgress)} onClick={() => renameDocument(document)}>{actionInProgress === `rename-${document.document_id}` ? "Renaming..." : "Rename"}</button>}
-                {document.archived ? (
-                  <>
-                    <button type="button" disabled={Boolean(actionInProgress)} onClick={() => restoreDocument(document.document_id)}>{actionInProgress === `restore-${document.document_id}` ? "Restoring..." : "Restore"}</button>
-                    <button type="button" disabled={Boolean(actionInProgress)} className="delete-button" onClick={() => deleteDocument(document.document_id)}>{actionInProgress === `delete-${document.document_id}` ? "Deleting..." : "Delete"}</button>
-                  </>
-                ) : (
-                  <button type="button" disabled={Boolean(actionInProgress)} className="archive-button" onClick={() => archiveDocument(document.document_id)}>{actionInProgress === `archive-${document.document_id}` ? "Archiving..." : "Archive"}</button>
-                )}
-              </div>
-            ))}
+          <div className="history-table-wrap">
+            <table className="history-table">
+              <thead>
+                <tr><th>Document</th><th>Status</th><th>Favorite</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                {documents.map((document) => (
+                  <tr key={document.document_id}>
+                    <td><strong>{document.display_name || document.filename}</strong><small>{document.filename}</small></td>
+                    <td><span className={`document-status ${document.archived ? "archived" : ""}`}>{document.archived ? "Archived" : document.status}</span></td>
+                    <td><button type="button" className="table-action favorite-action" disabled={Boolean(actionInProgress)} onClick={() => toggleFavorite(document)}>{document.favorite ? "★" : "☆"}</button></td>
+                    <td className="history-actions">
+                      {!document.archived && <button className="table-action" type="button" disabled={Boolean(actionInProgress)} onClick={() => reopenDocument(document)}>{actionInProgress === `open-${document.document_id}` ? "Opening..." : "Open"}</button>}
+                      {!document.archived && <button className="table-action" type="button" disabled={Boolean(actionInProgress)} onClick={() => renameDocument(document)}>{actionInProgress === `rename-${document.document_id}` ? "Renaming..." : "Rename"}</button>}
+                      {document.archived ? (
+                        <><button className="table-action" type="button" disabled={Boolean(actionInProgress)} onClick={() => restoreDocument(document.document_id)}>{actionInProgress === `restore-${document.document_id}` ? "Restoring..." : "Restore"}</button><button className="table-action delete-button" type="button" disabled={Boolean(actionInProgress)} onClick={() => deleteDocument(document.document_id)}>{actionInProgress === `delete-${document.document_id}` ? "Deleting..." : "Delete"}</button></>
+                      ) : <button className="table-action archive-button" type="button" disabled={Boolean(actionInProgress)} onClick={() => archiveDocument(document.document_id)}>{actionInProgress === `archive-${document.document_id}` ? "Archiving..." : "Archive"}</button>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </section>
