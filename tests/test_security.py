@@ -20,3 +20,10 @@ def test_invalid_document_id_returns_client_error():
 
     assert response.status_code == 400
     assert response.json()["detail"] == "Invalid document ID."
+
+
+def test_workspace_rejects_invalid_document_id():
+    response = TestClient(app).get("/api/documents/..%5Csecret/workspace")
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Invalid document ID."
