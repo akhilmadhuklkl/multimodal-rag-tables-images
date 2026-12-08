@@ -79,6 +79,7 @@
 - Display content-type metrics in the evaluation UI (completed)
 - Print content-type metrics from the demo benchmark (completed)
 - Preserve page text as searchable fallback for undescribed images (completed)
+- Preserve scanned pages when OCR is unavailable (completed)
 - Combine TF-IDF similarity with exact-term overlap for stronger local retrieval (completed)
 - Strengthen chart and figure vision descriptions (completed)
 - Preview retrieved image evidence in the custom UI (completed)

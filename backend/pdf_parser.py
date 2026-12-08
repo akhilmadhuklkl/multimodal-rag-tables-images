@@ -28,6 +28,9 @@ def inspect_pdf(pdf_path: str | Path, media_directory: str | Path = "data/proces
             images = extract_page_images(
                 document, page, page_number, Path(media_directory) / path.stem / "images"
             )
+            if not text and images:
+                text = "Scanned page image; OCR text unavailable."
+                ocr_used = False
             pages.append(
                 {
                     "page_number": page_number,

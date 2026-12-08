@@ -19,7 +19,8 @@ improvement between them.
 
 The API endpoint `POST /api/documents/{document_id}/evaluate` runs the benchmark
 against an indexed document and returns both the summary metrics and the result
-for every question.
+for every question. It also returns metrics grouped by content type so table,
+chart, OCR, image, and source failures can be diagnosed separately.
 
 To create the local demo document, run:
 
@@ -44,8 +45,9 @@ upload, inspection, indexing, retrieval, and grounded-answer fallback.
 
 ## Latest local benchmark observation
 
-After expanding the benchmark to 25 questions, a local run produced 40%
-multimodal answer accuracy versus 16% for the text-only baseline. Both
-approaches produced 84% source accuracy. Results can vary with the configured
-Gemini response, but this run demonstrated a 24-point answer-accuracy
-improvement from the multimodal pipeline.
+After adding searchable scanned-page fallbacks, a local 25-question run
+produced 40% multimodal answer accuracy versus 16% for the text-only baseline.
+Multimodal source accuracy reached 100% versus 96% for the text-only baseline.
+Results can vary with the configured Gemini response, but this run demonstrated
+a 24-point answer-accuracy improvement and a 4-point source-accuracy
+improvement.

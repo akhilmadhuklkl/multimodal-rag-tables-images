@@ -19,7 +19,8 @@ The local MVP for Multimodal RAG for Tables and Images is complete. Deployment i
 - Preview retrieved chart and figure thumbnails alongside their descriptions.
 
 The latest 25-question local benchmark reached 40% multimodal answer accuracy
-versus 16% for the text-only baseline, with 84% source accuracy for both.
+versus 16% for the text-only baseline. Multimodal source accuracy reached 100%
+versus 96% for the text-only baseline.
 
 ## Verification commands
 
