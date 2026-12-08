@@ -14,3 +14,10 @@ def test_generate_answer_includes_sources_without_api_key(monkeypatch):
 
     assert result["status"] == "retrieval_only"
     assert "[Page 2]" in result["answer"]
+
+
+def test_generate_answer_keeps_verified_numeric_hint(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    result = generate_answer("What was the revenue in 2024?", [{"page_number": 2, "content_type": "table", "content": "| Year | Revenue |\n| --- | --- |\n| 2024 | 180 |"}])
+
+    assert "value for 2024 is 180" in result["answer"]

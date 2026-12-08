@@ -15,6 +15,14 @@ def _ensure_page_citation(answer: str, sources: list[object]) -> str:
     return f"{answer.rstrip()}\n\nSources: {pages}"
 
 
+def _include_calculation(answer: str, calculation: str | None) -> str:
+    """Keep a verified deterministic calculation visible in the final answer."""
+
+    if not calculation or calculation.lower() in answer.lower():
+        return answer
+    return f"{answer.rstrip()}\n\n{calculation}"
+
+
 def generate_answer(question: str, retrieved: list[dict[str, object]]) -> dict[str, object]:
     """Ask Gemini to answer only from retrieved evidence."""
 
@@ -22,11 +30,11 @@ def generate_answer(question: str, retrieved: list[dict[str, object]]) -> dict[s
     if not retrieved:
         return {"status": "no_results", "answer": "I could not find relevant information in the document.", "sources": []}
     api_key = os.getenv("GEMINI_API_KEY")
+    calculation = numeric_hint(question, retrieved)
     if not api_key:
-        answer = "A Gemini API key is not configured. Review the retrieved sources below."
+        answer = _include_calculation("A Gemini API key is not configured. Review the retrieved sources below.", calculation)
         return {"status": "retrieval_only", "answer": _ensure_page_citation(answer, sources), "sources": sources}
     evidence = "\n\n".join(f"[Page {r['page_number']} | {r['content_type']}]\n{r['content']}" for r in retrieved)
-    calculation = numeric_hint(question, retrieved)
     prompt = ("Answer the user's question using only the evidence below. If the evidence does not contain the answer, say that clearly. "
               "For numerical questions, preserve exact values. Cite sources like [Page 2].\n\n"
               f"Question: {question}\n\nEvidence:\n{evidence}\n\n{calculation or ''}")
@@ -34,8 +42,8 @@ def generate_answer(question: str, retrieved: list[dict[str, object]]) -> dict[s
         from google import genai
         client = genai.Client(api_key=api_key)
         response = client.models.generate_content(model=os.getenv("VISION_MODEL", "gemini-3.5-flash-lite"), contents=prompt)
-        answer = response.text or "No answer returned."
+        answer = _include_calculation(response.text or "No answer returned.", calculation)
         return {"status": "completed", "answer": _ensure_page_citation(answer, sources), "sources": sources}
     except Exception as error:
-        answer = f"Answer generation failed: {error}"
+        answer = _include_calculation(f"Answer generation failed: {error}", calculation)
         return {"status": "failed", "answer": _ensure_page_citation(answer, sources), "sources": sources}

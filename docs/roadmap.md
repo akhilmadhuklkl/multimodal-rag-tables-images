@@ -57,6 +57,7 @@
 - Normalize question whitespace before retrieval (completed)
 - Recover simple text tables when native detection is unavailable (completed)
 - Add deterministic year lookup and change calculations (completed)
+- Preserve verified calculations in final answers (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation
