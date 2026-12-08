@@ -1,0 +1,31 @@
+# Project 11 status
+
+The local MVP for Multimodal RAG for Tables and Images is complete. Deployment is intentionally postponed, as planned.
+
+## Completed workflow
+
+- Upload and validate PDF files.
+- Inspect page text, tables, images, and scanned pages with OCR fallback.
+- Generate optional Gemini descriptions for figures and charts.
+- Preserve page, file, table, and image provenance.
+- Build and persist a local TF-IDF retrieval index.
+- Retrieve grounded evidence and generate cited answers.
+- Provide deterministic numerical hints for common table questions.
+- Compare multimodal retrieval with a text-only baseline across 20 benchmark questions.
+- Track timing metrics, document history, processing failures, archiving, restoration, and deletion.
+- Use a custom React/Vite UI with source-page links, health status, validation, and answer copying.
+
+## Verification commands
+
+```powershell
+python -m pytest --basetemp .pytest-tmp -q
+cd frontend
+npm run build
+```
+
+## Deliberately postponed
+
+- Production deployment.
+- Hosted database or hosted vector store.
+- Authentication and multi-user access.
+- Larger-scale semantic embedding infrastructure.
