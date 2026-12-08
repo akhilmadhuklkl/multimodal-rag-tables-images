@@ -35,6 +35,10 @@ function App() {
     return report.results.filter((result) => result.source_match).length;
   }
 
+  function failedAnswerCount(report) {
+    return report.summary.total_questions - correctAnswerCount(report);
+  }
+
   async function checkBackend() {
     try {
       const response = await fetch("http://localhost:8000/api/health");
@@ -358,6 +362,7 @@ function App() {
                 <div><strong>{evaluation.multimodal.summary.total_questions}</strong><span>Questions evaluated</span></div>
                 <div><strong>{correctAnswerCount(evaluation.multimodal)}/{evaluation.multimodal.summary.total_questions}</strong><span>Correct answers</span></div>
                 <div><strong>{correctSourceCount(evaluation.multimodal)}/{evaluation.multimodal.summary.total_questions}</strong><span>Correct sources</span></div>
+                <div><strong>{failedAnswerCount(evaluation.multimodal)}</strong><span>Answer failures</span></div>
                 <div><strong>{evaluation.multimodal.summary.answer_accuracy}%</strong><span>Multimodal accuracy</span></div>
                 <div><strong>{evaluation.text_only_baseline.summary.answer_accuracy}%</strong><span>Text-only accuracy</span></div>
                 <div><strong>{formatDelta(evaluation.improvement.answer_accuracy_delta)}</strong><span>Improvement</span></div>
