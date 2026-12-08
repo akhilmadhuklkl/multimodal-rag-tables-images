@@ -101,6 +101,7 @@
 - Explain duplicate PDF reuse in the upload UI (completed)
 - Download original PDFs from document history (completed)
 - Show original PDF sizes in document history (completed)
+- Record and display document upload dates (completed)
 - Make CORS origins configurable for security (completed)
 - Strengthen chart and figure vision descriptions (completed)
 - Preview retrieved image evidence in the custom UI (completed)

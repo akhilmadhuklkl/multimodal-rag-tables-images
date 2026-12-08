@@ -54,6 +54,10 @@ function App() {
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
   }
 
+  function formatUploadedAt(value) {
+    return value ? new Date(value).toLocaleDateString() : "—";
+  }
+
   function failedAnswerCount(report) {
     return report.summary.total_questions - correctAnswerCount(report);
   }
@@ -519,13 +523,14 @@ function App() {
           <div className="history-table-wrap">
             <table className="history-table">
               <thead>
-                <tr><th>Document</th><th>Size</th><th>Status</th><th>Tags</th><th>Favorite</th><th>Actions</th></tr>
+                <tr><th>Document</th><th>Size</th><th>Uploaded</th><th>Status</th><th>Tags</th><th>Favorite</th><th>Actions</th></tr>
               </thead>
               <tbody>
                 {visibleDocuments().map((document) => (
                   <tr key={document.document_id}>
                     <td><strong>{document.display_name || document.filename}</strong><small>{document.filename}</small></td>
                     <td>{formatFileSize(document.size_bytes)}</td>
+                    <td>{formatUploadedAt(document.uploaded_at)}</td>
                     <td><span className={`document-status ${document.archived ? "archived" : ""}`}>{document.archived ? "Archived" : document.status}</span></td>
                     <td><span className="tag-list">{(document.tags || []).join(", ") || "—"}</span></td>
                     <td><button type="button" className="table-action favorite-action" disabled={Boolean(actionInProgress)} onClick={() => toggleFavorite(document)}>{document.favorite ? "★" : "☆"}</button></td>

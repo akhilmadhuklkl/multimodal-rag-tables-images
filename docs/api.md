@@ -45,6 +45,7 @@ Returns average timing metrics for inspection, indexing, search, and question an
 Uploads one PDF using multipart form data. The application accepts PDF files up to 25 MB.
 Repeated uploads of the same file are detected using a SHA-256 checksum and
 return the existing document metadata instead of creating a duplicate.
+New uploads also record an UTC `uploaded_at` timestamp in document history.
 
 ```powershell
 curl.exe -F "file=@data/demo/multimodal_demo_report.pdf" http://localhost:8000/api/documents/upload

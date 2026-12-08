@@ -205,6 +205,7 @@ async def upload_document(file: UploadFile = File(...)) -> dict[str, str | int]:
             if existing.get("sha256") == checksum:
                 return {**existing, "duplicate": True, "processing_status": existing.get("status", "uploaded")}
         result = save_pdf(settings.upload_directory, file.filename or "document.pdf", content)
+        result["uploaded_at"] = datetime.now(timezone.utc).isoformat()
         set_document_status(result["document_id"], "uploaded", "PDF uploaded successfully.")
         save_document(settings.document_registry_path, {"document_id": result["document_id"], "filename": result["filename"], "size_bytes": result["size_bytes"], "status": "uploaded", "message": "PDF uploaded successfully."})
         logger.info("document_uploaded", extra={"event_data": {"document_id": result["document_id"], "size_bytes": result["size_bytes"]}})
