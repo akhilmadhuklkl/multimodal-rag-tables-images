@@ -39,6 +39,12 @@ cd frontend
 npm run build
 ```
 
+Or run the combined PowerShell helper from the repository root:
+
+```powershell
+./scripts/verify_project.ps1
+```
+
 ## Deliberately postponed
 
 - Production deployment.

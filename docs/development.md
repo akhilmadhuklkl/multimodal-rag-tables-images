@@ -87,4 +87,9 @@ npm run build
 - Frontend API errors display the response request ID when the backend provides one, so visible failures can be matched to server logs.
 - Automated coverage verifies that the response header and completion log contain the same request ID.
 - Requests without a client-supplied ID receive a generated UUID automatically.
+
+## Full verification
+
+From the repository root, run `./scripts/verify_project.ps1` to execute the
+backend test suite and build the frontend from the correct working directories.
 - Never commit `.env`, private PDFs, generated media, or local vector indexes.
