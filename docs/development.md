@@ -83,4 +83,5 @@ npm run build
   mode avoids downloading a model.
 - Configure trusted browser origins with comma-separated `CORS_ORIGINS`; the
   default allows only the local Vite frontend.
+- Request IDs are included in structured `request_completed` log events.
 - Never commit `.env`, private PDFs, generated media, or local vector indexes.

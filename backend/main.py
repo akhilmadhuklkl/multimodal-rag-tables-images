@@ -83,6 +83,7 @@ async def add_request_id(request, call_next):
     request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
     response = await call_next(request)
     response.headers["X-Request-ID"] = request_id
+    logger.info("request_completed", extra={"event_data": {"request_id": request_id, "method": request.method, "path": request.url.path, "status_code": response.status_code}})
     return response
 
 app.add_middleware(
