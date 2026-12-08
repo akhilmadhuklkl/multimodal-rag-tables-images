@@ -369,7 +369,7 @@ function App() {
                 {evaluation.multimodal.results.map((result) => (
                   <div className="evaluation-row" key={result.id}>
                     <span><strong>{result.id}</strong> · {result.question}</span>
-                    <span>{result.answer_match ? "Answer ✓" : "Answer ✕"} · {result.source_match ? "Source ✓" : "Source ✕"}</span>
+                    <span>Expected Page {result.expected_page} · {result.answer_match ? "Answer ✓" : "Answer ✕"} · {result.source_match ? "Source ✓" : "Source ✕"}</span>
                   </div>
                 ))}
               </div>
