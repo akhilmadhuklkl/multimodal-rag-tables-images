@@ -17,6 +17,7 @@ class Settings:
     document_registry_path: str = "data/processed/documents.json"
     embedding_provider: str = "hybrid"
     semantic_model: str = "all-MiniLM-L6-v2"
+    cors_origins: str = "http://localhost:5173"
 
 
 def get_settings() -> Settings:
@@ -31,4 +32,5 @@ def get_settings() -> Settings:
         document_registry_path=os.getenv("DOCUMENT_REGISTRY_PATH", "data/processed/documents.json"),
         embedding_provider=os.getenv("EMBEDDING_PROVIDER", "hybrid"),
         semantic_model=os.getenv("SEMANTIC_MODEL", "all-MiniLM-L6-v2"),
+        cors_origins=os.getenv("CORS_ORIGINS", "http://localhost:5173"),
     )

@@ -73,4 +73,6 @@ npm run build
 - Semantic embeddings are opt-in with `EMBEDDING_PROVIDER=semantic`; the small
   `all-MiniLM-L6-v2` model is used and cached once, while the default hybrid
   mode avoids downloading a model.
+- Configure trusted browser origins with comma-separated `CORS_ORIGINS`; the
+  default allows only the local Vite frontend.
 - Never commit `.env`, private PDFs, generated media, or local vector indexes.
