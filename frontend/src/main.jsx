@@ -22,6 +22,7 @@ function App() {
   const [documents, setDocuments] = useState([]);
   const [showArchived, setShowArchived] = useState(false);
   const [historyFilter, setHistoryFilter] = useState("");
+  const [historySort, setHistorySort] = useState("newest");
   const [actionInProgress, setActionInProgress] = useState("");
   const [backendHealth, setBackendHealth] = useState("checking");
   const [loadedIndexes, setLoadedIndexes] = useState(null);
@@ -36,6 +37,16 @@ function App() {
 
   function correctSourceCount(report) {
     return report.results.filter((result) => result.source_match).length;
+  }
+
+  function visibleDocuments() {
+    return documents
+      .filter((document) => `${document.display_name || ""} ${document.filename}`.toLowerCase().includes(historyFilter.toLowerCase()))
+      .sort((left, right) => {
+        if (historySort === "name") return (left.display_name || left.filename).localeCompare(right.display_name || right.filename);
+        if (historySort === "favorite") return Number(Boolean(right.favorite)) - Number(Boolean(left.favorite));
+        return 0;
+      });
   }
 
   function failedAnswerCount(report) {
@@ -479,8 +490,13 @@ function App() {
         <button className="history-toggle" type="button" onClick={() => { setShowArchived(!showArchived); refreshDocuments(!showArchived); }}>
           {showArchived ? "Show active documents" : "Show archived documents"}
         </button>
-        <input className="history-filter" value={historyFilter} onChange={(event) => setHistoryFilter(event.target.value)} placeholder="Filter documents..." />
-        {documents.filter((document) => `${document.display_name || ""} ${document.filename}`.toLowerCase().includes(historyFilter.toLowerCase())).length === 0 ? (
+        <div className="history-controls">
+          <input className="history-filter" value={historyFilter} onChange={(event) => setHistoryFilter(event.target.value)} placeholder="Filter documents..." />
+          <select className="history-sort" value={historySort} onChange={(event) => setHistorySort(event.target.value)}>
+            <option value="newest">Newest first</option><option value="name">Name A–Z</option><option value="favorite">Favorites first</option>
+          </select>
+        </div>
+        {visibleDocuments().length === 0 ? (
           <p className="muted">Uploaded documents will appear here.</p>
         ) : (
           <div className="history-table-wrap">
@@ -489,7 +505,7 @@ function App() {
                 <tr><th>Document</th><th>Status</th><th>Favorite</th><th>Actions</th></tr>
               </thead>
               <tbody>
-                {documents.filter((document) => `${document.display_name || ""} ${document.filename}`.toLowerCase().includes(historyFilter.toLowerCase())).map((document) => (
+                {visibleDocuments().map((document) => (
                   <tr key={document.document_id}>
                     <td><strong>{document.display_name || document.filename}</strong><small>{document.filename}</small></td>
                     <td><span className={`document-status ${document.archived ? "archived" : ""}`}>{document.archived ? "Archived" : document.status}</span></td>
