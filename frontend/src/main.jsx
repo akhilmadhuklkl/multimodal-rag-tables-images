@@ -343,6 +343,7 @@ function App() {
               {evaluation.generated_at && <p className="evaluation-timestamp">Generated {new Date(evaluation.generated_at).toLocaleString()}</p>}
               <button className="evaluation-button" type="button" onClick={downloadEvaluation}>Download JSON report</button>
               <div className="metric-grid">
+                <div><strong>{evaluation.multimodal.summary.total_questions}</strong><span>Questions evaluated</span></div>
                 <div><strong>{evaluation.multimodal.summary.answer_accuracy}%</strong><span>Multimodal accuracy</span></div>
                 <div><strong>{evaluation.text_only_baseline.summary.answer_accuracy}%</strong><span>Text-only accuracy</span></div>
                 <div><strong>+{evaluation.improvement.answer_accuracy_delta}%</strong><span>Improvement</span></div>

@@ -65,6 +65,7 @@
 - Display evaluation timestamp in the custom UI (completed)
 - Show benchmark questions in per-question evaluation rows (completed)
 - Clear stale evaluation reports when switching documents (completed)
+- Show evaluated question count in the benchmark summary (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation
