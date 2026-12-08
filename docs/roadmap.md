@@ -74,6 +74,7 @@
 - Show generated answers in expandable evaluation details (completed)
 - Show actual cited pages in evaluation details (completed)
 - Show answer-failure count in benchmark summary (completed)
+- Show source-failure count in benchmark summary (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation
