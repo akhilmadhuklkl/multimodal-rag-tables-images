@@ -55,6 +55,7 @@
 - Report loaded indexes from the health endpoint (completed)
 - Show loaded-index count in the custom UI (completed)
 - Normalize question whitespace before retrieval (completed)
+- Recover simple text tables when native detection is unavailable (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation

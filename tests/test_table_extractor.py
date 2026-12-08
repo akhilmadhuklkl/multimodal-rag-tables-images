@@ -39,3 +39,16 @@ def test_table_extraction_tries_fallback_and_pads_rows():
 
     assert page.strategies == ["lines", "text"]
     assert result[0]["rows"] == [["Header", "Value"], ["A", ""]]
+
+
+def test_text_fallback_extracts_year_value_table():
+    class TextPage:
+        def get_text(self, mode):
+            return "Revenue Table\nYear\nRevenue\n2021\n100\n2022\n120\n2023\n150\n"
+
+        def find_tables(self, strategy):
+            raise RuntimeError("table detector unavailable")
+
+    tables = extract_page_tables(TextPage())
+
+    assert tables[0]["rows"][-1] == ["2023", "150"]

@@ -63,4 +63,5 @@ npm run build
 - If the UI says the backend is offline, confirm that Uvicorn is running on port 8000.
 - If image descriptions are skipped, check that `GEMINI_API_KEY` is set in `.env`.
 - If a document cannot be reopened, check that its local PDF and saved index still exist.
+- If native table detection is unavailable, simple Year/Revenue text tables use a fallback parser.
 - Never commit `.env`, private PDFs, generated media, or local vector indexes.
