@@ -35,6 +35,7 @@ See [`docs/roadmap.md`](docs/roadmap.md) for the learning plan and
 [`docs/development.md`](docs/development.md) for complete local setup instructions.
 See [`docs/api.md`](docs/api.md) for endpoint documentation and examples.
 See [`docs/project-status.md`](docs/project-status.md) for the current completion checklist and postponed work.
+See [`docs/release-checklist.md`](docs/release-checklist.md) for the local demonstration and sharing checklist.
 See [`docs/architecture.md`](docs/architecture.md) for the system flow and component responsibilities.
 See [`docs/portfolio.md`](docs/portfolio.md) for interview and portfolio talking points.
 
