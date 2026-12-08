@@ -68,6 +68,7 @@
 - Show evaluated question count in the benchmark summary (completed)
 - Format positive and negative evaluation deltas accurately (completed)
 - Show correct-answer count in the benchmark summary (completed)
+- Show correct-source count in the benchmark summary (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation
