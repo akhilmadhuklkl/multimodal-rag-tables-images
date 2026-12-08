@@ -518,7 +518,7 @@ function App() {
           </select>
         </div>
         {visibleDocuments().length === 0 ? (
-          <p className="muted">Uploaded documents will appear here.</p>
+          <p className="muted">{documents.length === 0 ? "Uploaded documents will appear here." : "No documents match the current filter."}</p>
         ) : (
           <div className="history-table-wrap">
             <table className="history-table">
