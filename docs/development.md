@@ -39,6 +39,14 @@ npm install
 npm run dev
 ```
 
+If port 8000 is unavailable, start the backend on another port and set
+`VITE_API_BASE_URL` before starting Vite, for example:
+
+```powershell
+$env:VITE_API_BASE_URL = "http://localhost:8001"
+npm run dev
+```
+
 Open the Vite URL shown in the terminal, normally `http://localhost:5173`.
 
 ## 5. Create and evaluate the demo PDF

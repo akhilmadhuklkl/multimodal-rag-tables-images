@@ -2,6 +2,8 @@ import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+
 function App() {
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
@@ -45,7 +47,7 @@ function App() {
 
   async function checkBackend() {
     try {
-      const response = await fetch("http://localhost:8000/api/health");
+      const response = await fetch(`${API_BASE_URL}/api/health`);
       if (!response.ok) throw new Error("Backend unavailable");
       const health = await response.json();
       setBackendHealth("connected");
@@ -57,7 +59,7 @@ function App() {
   }
 
   async function refreshDocuments(includeArchived = showArchived) {
-    const response = await fetch(`http://localhost:8000/api/documents?include_archived=${includeArchived}`);
+    const response = await fetch(`${API_BASE_URL}/api/documents?include_archived=${includeArchived}`);
     if (response.ok) setDocuments((await response.json()).documents);
   }
 
@@ -65,7 +67,7 @@ function App() {
     setActionInProgress(`open-${document.document_id}`);
     setProcessingStatus("Reopening saved document...");
     try {
-      const response = await fetch(`http://localhost:8000/api/documents/${document.document_id}/workspace`);
+      const response = await fetch(`${API_BASE_URL}/api/documents/${document.document_id}/workspace`);
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Could not reopen document.");
       setDocumentId(document.document_id);
@@ -89,7 +91,7 @@ function App() {
   async function archiveDocument(documentId) {
     setActionInProgress(`archive-${documentId}`);
     try {
-    const response = await fetch(`http://localhost:8000/api/documents/${documentId}/archive`, { method: "POST" });
+    const response = await fetch(`${API_BASE_URL}/api/documents/${documentId}/archive`, { method: "POST" });
     if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not archive document."); return; }
     setMessage("Document archived.");
     await refreshDocuments();
@@ -99,7 +101,7 @@ function App() {
   async function restoreDocument(documentId) {
     setActionInProgress(`restore-${documentId}`);
     try {
-    const response = await fetch(`http://localhost:8000/api/documents/${documentId}/restore`, { method: "POST" });
+    const response = await fetch(`${API_BASE_URL}/api/documents/${documentId}/restore`, { method: "POST" });
     if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not restore document."); return; }
     setMessage("Document restored.");
     await refreshDocuments(true);
@@ -110,7 +112,7 @@ function App() {
     if (!window.confirm("Permanently delete this archived document and its local files?")) return;
     setActionInProgress(`delete-${documentId}`);
     try {
-    const response = await fetch(`http://localhost:8000/api/documents/${documentId}`, { method: "DELETE" });
+    const response = await fetch(`${API_BASE_URL}/api/documents/${documentId}`, { method: "DELETE" });
     if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not delete document."); return; }
     setMessage("Document permanently deleted.");
     await refreshDocuments(true);
@@ -122,7 +124,7 @@ function App() {
     if (!name?.trim()) return;
     setActionInProgress(`rename-${document.document_id}`);
     try {
-      const response = await fetch(`http://localhost:8000/api/documents/${document.document_id}/rename?name=${encodeURIComponent(name)}`, { method: "POST" });
+      const response = await fetch(`${API_BASE_URL}/api/documents/${document.document_id}/rename?name=${encodeURIComponent(name)}`, { method: "POST" });
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Could not rename document.");
       setMessage("Document renamed.");
@@ -139,7 +141,7 @@ function App() {
     setActionInProgress(`favorite-${document.document_id}`);
     try {
       const favorite = !document.favorite;
-      const response = await fetch(`http://localhost:8000/api/documents/${document.document_id}/favorite?favorite=${favorite}`, { method: "POST" });
+      const response = await fetch(`${API_BASE_URL}/api/documents/${document.document_id}/favorite?favorite=${favorite}`, { method: "POST" });
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Could not update favorite.");
       await refreshDocuments(showArchived);
@@ -190,14 +192,14 @@ function App() {
     const formData = new FormData();
     formData.append("file", file);
     try {
-      const response = await fetch("http://localhost:8000/api/documents/upload", {
+      const response = await fetch(`${API_BASE_URL}/api/documents/upload`, {
         method: "POST",
         body: formData,
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Upload failed.");
       const inspectionResponse = await fetch(
-        `http://localhost:8000/api/documents/${result.document_id}/describe-images`,
+        `${API_BASE_URL}/api/documents/${result.document_id}/describe-images`,
         { method: "POST" },
       );
       const inspection = await inspectionResponse.json();
@@ -209,11 +211,11 @@ function App() {
       setInspection(inspection);
       setMessage(`${result.filename} uploaded. ${inspection.page_count} page(s) inspected.`);
       const indexResponse = await fetch(
-        `http://localhost:8000/api/documents/${result.document_id}/index`,
+        `${API_BASE_URL}/api/documents/${result.document_id}/index`,
         { method: "POST" },
       );
       if (!indexResponse.ok) throw new Error("Document indexing failed.");
-      const metricsResponse = await fetch("http://localhost:8000/api/metrics");
+      const metricsResponse = await fetch(`${API_BASE_URL}/api/metrics`);
       if (metricsResponse.ok) setMetrics((await metricsResponse.json()).metrics);
       setStatus("success");
       setProcessingStatus("Ready for questions");
@@ -236,7 +238,7 @@ function App() {
     setSearching(true);
     try {
       const response = await fetch(
-        `http://localhost:8000/api/documents/${documentId}/ask?q=${encodeURIComponent(question)}`,
+        `${API_BASE_URL}/api/documents/${documentId}/ask?q=${encodeURIComponent(question)}`,
         { method: "POST" },
       );
       const result = await response.json();
@@ -244,7 +246,7 @@ function App() {
       setResults(result.results);
       setSearched(true);
       setAnswer(result);
-      const metricsResponse = await fetch("http://localhost:8000/api/metrics");
+      const metricsResponse = await fetch(`${API_BASE_URL}/api/metrics`);
       if (metricsResponse.ok) setMetrics((await metricsResponse.json()).metrics);
     } catch (error) {
       setMessage(error.message);
@@ -257,7 +259,7 @@ function App() {
   async function evaluateDocument() {
     setEvaluating(true);
     try {
-      const response = await fetch(`http://localhost:8000/api/documents/${documentId}/evaluate`, { method: "POST" });
+      const response = await fetch(`${API_BASE_URL}/api/documents/${documentId}/evaluate`, { method: "POST" });
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Evaluation failed.");
       setEvaluation(result);
@@ -336,7 +338,7 @@ function App() {
                 {page.images.map((image) => (
                   <figure className="image-preview" key={image.filename}>
                     <img
-                      src={`http://localhost:8000/media/${inspection.filename.replace(/\.pdf$/i, "")}/images/${image.filename}`}
+                      src={`${API_BASE_URL}/media/${inspection.filename.replace(/\.pdf$/i, "")}/images/${image.filename}`}
                       alt={`Page ${page.page_number} image ${image.image_number}`}
                     />
                     <figcaption>{image.width} × {image.height} · {image.extension.toUpperCase()}</figcaption>
@@ -378,7 +380,7 @@ function App() {
                   {result.content_type === "image" && result.filename && inspection && (
                     <img
                       className="result-image"
-                      src={`http://localhost:8000/media/${inspection.filename.replace(/\.pdf$/i, "")}/images/${result.filename}`}
+                      src={`${API_BASE_URL}/media/${inspection.filename.replace(/\.pdf$/i, "")}/images/${result.filename}`}
                       alt={`Retrieved image from page ${result.page_number}`}
                     />
                   )}
