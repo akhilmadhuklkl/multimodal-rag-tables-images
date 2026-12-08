@@ -23,6 +23,10 @@ function App() {
   const [backendHealth, setBackendHealth] = useState("checking");
   const [loadedIndexes, setLoadedIndexes] = useState(null);
 
+  function formatDelta(value) {
+    return `${value > 0 ? "+" : ""}${value}%`;
+  }
+
   async function checkBackend() {
     try {
       const response = await fetch("http://localhost:8000/api/health");
@@ -346,10 +350,10 @@ function App() {
                 <div><strong>{evaluation.multimodal.summary.total_questions}</strong><span>Questions evaluated</span></div>
                 <div><strong>{evaluation.multimodal.summary.answer_accuracy}%</strong><span>Multimodal accuracy</span></div>
                 <div><strong>{evaluation.text_only_baseline.summary.answer_accuracy}%</strong><span>Text-only accuracy</span></div>
-                <div><strong>+{evaluation.improvement.answer_accuracy_delta}%</strong><span>Improvement</span></div>
+                <div><strong>{formatDelta(evaluation.improvement.answer_accuracy_delta)}</strong><span>Improvement</span></div>
                 <div><strong>{evaluation.multimodal.summary.source_accuracy}%</strong><span>Multimodal source accuracy</span></div>
                 <div><strong>{evaluation.text_only_baseline.summary.source_accuracy}%</strong><span>Text-only source accuracy</span></div>
-                <div><strong>+{evaluation.improvement.source_accuracy_delta}%</strong><span>Source improvement</span></div>
+                <div><strong>{formatDelta(evaluation.improvement.source_accuracy_delta)}</strong><span>Source improvement</span></div>
               </div>
               <div className="evaluation-results">
                 {evaluation.multimodal.results.map((result) => (
