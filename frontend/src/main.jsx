@@ -55,6 +55,7 @@ function App() {
       setMessage(`${document.filename} reopened.`);
       setAnswer(null);
       setResults([]);
+      setEvaluation(null);
       setSearched(false);
     } catch (error) {
       setStatus("error");
@@ -130,6 +131,7 @@ function App() {
     setInspection(null);
     setAnswer(null);
     setResults([]);
+    setEvaluation(null);
     setSearched(false);
     const formData = new FormData();
     formData.append("file", file);
