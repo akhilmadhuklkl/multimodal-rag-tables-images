@@ -246,6 +246,7 @@ def search_document(document_id: str, q: str = Query(..., min_length=1, max_leng
 
     if not q.strip():
         raise HTTPException(status_code=422, detail="Question must contain non-whitespace characters.")
+    q = q.strip()
     index = get_index(document_id)
     if index is None:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")
@@ -260,6 +261,7 @@ def ask_document(document_id: str, q: str = Query(..., min_length=1, max_length=
 
     if not q.strip():
         raise HTTPException(status_code=422, detail="Question must contain non-whitespace characters.")
+    q = q.strip()
     index = get_index(document_id)
     if index is None:
         raise HTTPException(status_code=409, detail="Document is not indexed yet.")

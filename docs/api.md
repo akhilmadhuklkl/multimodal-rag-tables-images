@@ -62,7 +62,7 @@ Reloads a document inspection and restores its saved index.
 Returns the most relevant records and similarity scores. Very weak matches are
 filtered out so the answer generator does not receive unrelated evidence.
 
-Questions must contain 1–500 non-whitespace characters, and `limit` must be between 1 and 20.
+Questions must contain 1–500 non-whitespace characters, are trimmed at the API boundary, and `limit` must be between 1 and 20.
 
 ### `POST /api/documents/{document_id}/ask?q=question`
 
