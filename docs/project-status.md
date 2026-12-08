@@ -19,6 +19,7 @@ The local MVP for Multimodal RAG for Tables and Images is complete. Deployment i
 - Use a custom React/Vite UI with source-page links, health status, validation, and answer copying.
 - Preview retrieved chart and figure thumbnails alongside their descriptions.
 - Combine vision descriptions with available page or OCR text in searchable image records.
+- Classify chart evidence separately so chart-specific retrieval guidance can apply.
 
 The latest 25-question local benchmark reached 40% multimodal answer accuracy
 versus 16% for the text-only baseline. Multimodal source accuracy reached 100%

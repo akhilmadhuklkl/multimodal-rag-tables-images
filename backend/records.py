@@ -46,6 +46,7 @@ def build_records(inspection: dict[str, object]) -> list[dict[str, object]]:
         for image in page["images"]:
             description = image.get("description", "")
             page_text = page.get("text", "")
+            image_content_type = "chart" if "chart" in f"{description} {page_text} {image.get('filename', '')}".lower() else "image"
             evidence_parts = []
             if description:
                 evidence_parts.append(f"Vision description: {description}")
@@ -57,7 +58,7 @@ def build_records(inspection: dict[str, object]) -> list[dict[str, object]]:
             records.append(
                 {
                     "record_id": f"page-{page_number}-image-{image['image_number']}",
-                    "content_type": "image",
+                    "content_type": image_content_type,
                     "content": fallback_content,
                     "page_number": page_number,
                     "source_file": inspection["filename"],

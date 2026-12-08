@@ -86,3 +86,4 @@ def test_image_record_combines_vision_description_and_page_text():
 
     assert "Bars increase each year." in records[1]["content"]
     assert "Revenue Growth" in records[1]["content"]
+    assert records[1]["content_type"] == "chart"
