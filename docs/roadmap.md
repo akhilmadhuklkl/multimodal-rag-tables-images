@@ -13,7 +13,7 @@
 - Generate optional vision descriptions for extracted images (completed initial version)
 - Detect tables and images (initial table and image extraction added)
 - Add table-detection fallback strategies and row normalization (completed)
-- Preserve page and source metadata
+- Preserve page and source metadata (completed)
 
 ## Milestone 3: Multimodal indexing
 
@@ -22,8 +22,8 @@
 - Filter weak retrieval matches before answer generation (completed)
 - Generate grounded answers with source citations (completed initial version)
 - Add deterministic numerical hints for table questions (completed initial version)
-- Generate image and chart descriptions
-- Store embeddings and metadata
+- Generate image and chart descriptions (completed initial version)
+- Store embeddings and metadata (completed baseline version)
 - Persist local indexes across backend restarts (completed baseline version)
 - Track document-processing status from upload to ready (completed)
 - Capture processing failures with user-readable details (completed)
@@ -38,9 +38,9 @@
 
 ## Milestone 4: Question answering
 
-- Retrieve relevant content
-- Pass original tables or images when needed
-- Return source page references
+- Retrieve relevant content (completed)
+- Pass original tables or images when needed (completed via preserved records and vision descriptions)
+- Return source page references (completed)
 - Allow users to copy grounded answers from the custom UI (completed)
 - Link retrieved evidence back to its source page in the UI (completed)
 - Show question-length guidance before API submission (completed)
@@ -60,5 +60,5 @@
 ## Milestone 5: Evaluation
 
 - Create 20 table and chart questions (starter benchmark added)
-- Compare against text-only RAG
-- Measure exact numerical matches and source correctness
+- Compare against text-only RAG (completed)
+- Measure exact numerical matches and source correctness (completed)
