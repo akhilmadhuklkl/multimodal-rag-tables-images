@@ -52,6 +52,8 @@ python scripts/run_demo_evaluation.py
 
 The demo runner performs image description before indexing so its benchmark
 matches the multimodal workflow used by the application UI.
+It also prints content-type metrics to help diagnose chart, OCR, image, and
+source-question performance.
 
 ## 6. Run checks
 

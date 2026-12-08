@@ -39,6 +39,7 @@ def main() -> None:
             "multimodal": data["multimodal"]["summary"],
             "text_only_baseline": data["text_only_baseline"]["summary"],
             "improvement": data["improvement"],
+            "multimodal_by_content_type": data["multimodal"]["by_content_type"],
         }, indent=2))
     finally:
         indexes.pop(document_id, None)

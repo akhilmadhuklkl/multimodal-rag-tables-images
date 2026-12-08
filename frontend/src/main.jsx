@@ -382,6 +382,14 @@ function App() {
                 <div><strong>{evaluation.text_only_baseline.summary.source_accuracy}%</strong><span>Text-only source accuracy</span></div>
                 <div><strong>{formatDelta(evaluation.improvement.source_accuracy_delta)}</strong><span>Source improvement</span></div>
               </div>
+              <div className="category-metrics">
+                {Object.entries(evaluation.multimodal.by_content_type || {}).map(([category, metric]) => (
+                  <div className="category-metric" key={category}>
+                    <strong>{category}</strong>
+                    <span>{metric.answer_accuracy}% answers · {metric.source_accuracy}% sources · {metric.total_questions} question(s)</span>
+                  </div>
+                ))}
+              </div>
               <div className="evaluation-results">
                 {evaluation.multimodal.results.map((result) => (
                   <div className="evaluation-row" key={result.id}>

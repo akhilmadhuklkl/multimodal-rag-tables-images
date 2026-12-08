@@ -15,6 +15,7 @@ def evaluate_prediction(case: dict[str, object], prediction: dict[str, object]) 
     expected = normalize_answer(str(case["expected_answer"]))
     return {
         "question": case["question"],
+        "content_type": case.get("content_type", "unknown"),
         "expected_answer": case["expected_answer"],
         "answer_match": expected in answer,
         "source_match": case["expected_page"] in prediction.get("sources", []),
@@ -45,7 +46,15 @@ def run_evaluation(index, questions: list[dict[str, object]], answer_function: C
         retrieved = index.search(case["question"], limit=8)
         prediction = answer_function(case["question"], retrieved)
         results.append({"id": case.get("id"), **evaluate_prediction(case, prediction)})
-    return {"summary": summarize_evaluation(results), "results": results}
+    categories = {}
+    for result in results:
+        category = str(result["content_type"])
+        categories.setdefault(category, []).append(result)
+    category_metrics = {
+        category: summarize_evaluation(category_results)
+        for category, category_results in categories.items()
+    }
+    return {"summary": summarize_evaluation(results), "by_content_type": category_metrics, "results": results}
 
 
 def compare_summaries(multimodal: dict[str, float | int], text_only: dict[str, float | int]) -> dict[str, float]:

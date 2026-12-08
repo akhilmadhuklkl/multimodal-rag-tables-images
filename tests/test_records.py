@@ -30,3 +30,20 @@ def test_build_records_adds_provenance_and_content_types():
         "page_number": 2,
         "source_file": "report.pdf",
     }]
+
+
+def test_image_record_uses_page_text_when_description_is_missing():
+    inspection = {
+        "filename": "report.pdf",
+        "pages": [{
+            "page_number": 3,
+            "source_type": "text",
+            "text": "Revenue chart increased.",
+            "tables": [],
+            "images": [{"image_number": 1, "filename": "chart.png", "width": 10, "height": 10}],
+        }],
+    }
+
+    records = build_records(inspection)
+
+    assert records[1]["content"] == "Revenue chart increased."

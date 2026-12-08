@@ -13,3 +13,4 @@ def test_run_evaluation_returns_summary_and_per_question_results():
 
     assert report["summary"]["answer_accuracy"] == 100.0
     assert report["results"][0]["id"] == "q1"
+    assert report["by_content_type"]["unknown"]["total_questions"] == 1

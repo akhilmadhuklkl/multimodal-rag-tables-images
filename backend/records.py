@@ -44,11 +44,13 @@ def build_records(inspection: dict[str, object]) -> list[dict[str, object]]:
                 }
             )
         for image in page["images"]:
+            description = image.get("description", "")
+            fallback_content = description or page.get("text", "") or f"image figure on page {page_number}"
             records.append(
                 {
                     "record_id": f"page-{page_number}-image-{image['image_number']}",
                     "content_type": "image",
-                    "content": image.get("description", ""),
+                    "content": fallback_content,
                     "page_number": page_number,
                     "source_file": inspection["filename"],
                     "filename": image["filename"],
