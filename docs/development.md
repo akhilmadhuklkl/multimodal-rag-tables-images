@@ -84,4 +84,5 @@ npm run build
 - Configure trusted browser origins with comma-separated `CORS_ORIGINS`; the
   default allows only the local Vite frontend.
 - Request IDs are included in structured `request_completed` log events.
+- Frontend API errors display the response request ID when the backend provides one, so visible failures can be matched to server logs.
 - Never commit `.env`, private PDFs, generated media, or local vector indexes.

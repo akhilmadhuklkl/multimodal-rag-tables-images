@@ -4,6 +4,12 @@ import "./styles.css";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
+function apiErrorMessage(response, fallback, detail) {
+  const requestId = response.headers.get("X-Request-ID");
+  const message = detail || fallback;
+  return requestId ? `${message} (Request ID: ${requestId})` : message;
+}
+
 function App() {
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
@@ -90,7 +96,7 @@ function App() {
     try {
       const response = await fetch(`${API_BASE_URL}/api/documents/${document.document_id}/workspace`);
       const result = await response.json();
-      if (!response.ok) throw new Error(result.detail || "Could not reopen document.");
+      if (!response.ok) throw new Error(apiErrorMessage(response, "Could not reopen document.", result.detail));
       setDocumentId(document.document_id);
       setInspection(result.inspection);
       setStatus("success");
@@ -113,7 +119,7 @@ function App() {
     setActionInProgress(`archive-${documentId}`);
     try {
     const response = await fetch(`${API_BASE_URL}/api/documents/${documentId}/archive`, { method: "POST" });
-    if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not archive document."); return; }
+    if (!response.ok) { const result = await response.json(); setStatus("error"); setMessage(apiErrorMessage(response, "Could not archive document.", result.detail)); return; }
     setMessage("Document archived.");
     await refreshDocuments();
     } finally { setActionInProgress(""); }
@@ -123,7 +129,7 @@ function App() {
     setActionInProgress(`restore-${documentId}`);
     try {
     const response = await fetch(`${API_BASE_URL}/api/documents/${documentId}/restore`, { method: "POST" });
-    if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not restore document."); return; }
+    if (!response.ok) { const result = await response.json(); setStatus("error"); setMessage(apiErrorMessage(response, "Could not restore document.", result.detail)); return; }
     setMessage("Document restored.");
     await refreshDocuments(true);
     } finally { setActionInProgress(""); }
@@ -134,7 +140,7 @@ function App() {
     setActionInProgress(`delete-${documentId}`);
     try {
     const response = await fetch(`${API_BASE_URL}/api/documents/${documentId}`, { method: "DELETE" });
-    if (!response.ok) { setStatus("error"); setMessage((await response.json()).detail || "Could not delete document."); return; }
+    if (!response.ok) { const result = await response.json(); setStatus("error"); setMessage(apiErrorMessage(response, "Could not delete document.", result.detail)); return; }
     setMessage("Document permanently deleted.");
     await refreshDocuments(true);
     } finally { setActionInProgress(""); }
@@ -147,7 +153,7 @@ function App() {
     try {
       const response = await fetch(`${API_BASE_URL}/api/documents/${document.document_id}/rename?name=${encodeURIComponent(name)}`, { method: "POST" });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.detail || "Could not rename document.");
+      if (!response.ok) throw new Error(apiErrorMessage(response, "Could not rename document.", result.detail));
       setMessage("Document renamed.");
       await refreshDocuments(showArchived);
     } catch (error) {
@@ -164,7 +170,7 @@ function App() {
       const favorite = !document.favorite;
       const response = await fetch(`${API_BASE_URL}/api/documents/${document.document_id}/favorite?favorite=${favorite}`, { method: "POST" });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.detail || "Could not update favorite.");
+      if (!response.ok) throw new Error(apiErrorMessage(response, "Could not update favorite.", result.detail));
       await refreshDocuments(showArchived);
     } catch (error) {
       setStatus("error");
@@ -181,7 +187,7 @@ function App() {
     try {
       const response = await fetch(`${API_BASE_URL}/api/documents/${document.document_id}/tags?tags=${encodeURIComponent(value)}`, { method: "POST" });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.detail || "Could not update tags.");
+      if (!response.ok) throw new Error(apiErrorMessage(response, "Could not update tags.", result.detail));
       await refreshDocuments(showArchived);
     } catch (error) { setStatus("error"); setMessage(error.message); } finally { setActionInProgress(""); }
   }
@@ -230,14 +236,14 @@ function App() {
         body: formData,
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.detail || "Upload failed.");
+      if (!response.ok) throw new Error(apiErrorMessage(response, "Upload failed.", result.detail));
       const inspectionResponse = await fetch(
         `${API_BASE_URL}/api/documents/${result.document_id}/describe-images`,
         { method: "POST" },
       );
       const inspection = await inspectionResponse.json();
       if (!inspectionResponse.ok) {
-        throw new Error(inspection.detail || "Document inspection failed.");
+        throw new Error(apiErrorMessage(inspectionResponse, "Document inspection failed.", inspection.detail));
       }
       setProcessingStatus("Inspecting pages and extracting content...");
       setDocumentId(result.document_id);
@@ -247,7 +253,7 @@ function App() {
         `${API_BASE_URL}/api/documents/${result.document_id}/index`,
         { method: "POST" },
       );
-      if (!indexResponse.ok) throw new Error("Document indexing failed.");
+      if (!indexResponse.ok) throw new Error(apiErrorMessage(indexResponse, "Document indexing failed."));
       const metricsResponse = await fetch(`${API_BASE_URL}/api/metrics`);
       if (metricsResponse.ok) setMetrics((await metricsResponse.json()).metrics);
       setStatus("success");
@@ -275,7 +281,7 @@ function App() {
         { method: "POST" },
       );
       const result = await response.json();
-      if (!response.ok) throw new Error(result.detail || "Search failed.");
+      if (!response.ok) throw new Error(apiErrorMessage(response, "Search failed.", result.detail));
       setResults(result.results);
       setSearched(true);
       setAnswer(result);
@@ -294,7 +300,7 @@ function App() {
     try {
       const response = await fetch(`${API_BASE_URL}/api/documents/${documentId}/evaluate`, { method: "POST" });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.detail || "Evaluation failed.");
+      if (!response.ok) throw new Error(apiErrorMessage(response, "Evaluation failed.", result.detail));
       setEvaluation(result);
     } catch (error) {
       setMessage(error.message);

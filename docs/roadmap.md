@@ -105,6 +105,7 @@
 - Sort newest documents by upload timestamp (completed)
 - Distinguish empty history from empty filter results (completed)
 - Log request IDs with API completion metadata (completed)
+- Display API request IDs in frontend errors (completed)
 - Make CORS origins configurable for security (completed)
 - Strengthen chart and figure vision descriptions (completed)
 - Preview retrieved image evidence in the custom UI (completed)
