@@ -19,6 +19,7 @@ def evaluate_prediction(case: dict[str, object], prediction: dict[str, object]) 
         "answer_match": expected in answer,
         "source_match": case["expected_page"] in prediction.get("sources", []),
         "expected_page": case["expected_page"],
+        "sources": prediction.get("sources", []),
         "answer": prediction.get("answer", ""),
     }
 

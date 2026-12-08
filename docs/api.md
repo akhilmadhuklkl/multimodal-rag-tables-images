@@ -87,6 +87,7 @@ if the model does not include an inline citation itself:
 Runs the 20-question benchmark against multimodal RAG and the text-only baseline.
 The response includes a UTC `generated_at` timestamp for tracking benchmark runs.
 Each per-question result includes the expected answer used for comparison.
+It also includes the actual source pages returned by retrieval.
 
 ### `POST /api/documents/{document_id}/archive`
 

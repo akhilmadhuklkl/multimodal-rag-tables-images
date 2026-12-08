@@ -373,6 +373,7 @@ function App() {
                     <details className="evaluation-detail">
                       <summary>View generated answer</summary>
                       <p>{result.answer}</p>
+                      <p>Actual sources: {result.sources.length ? result.sources.map((page) => `Page ${page}`).join(", ") : "None"}</p>
                     </details>
                   </div>
                 ))}
