@@ -85,4 +85,5 @@ npm run build
   default allows only the local Vite frontend.
 - Request IDs are included in structured `request_completed` log events.
 - Frontend API errors display the response request ID when the backend provides one, so visible failures can be matched to server logs.
+- Automated coverage verifies that the response header and completion log contain the same request ID.
 - Never commit `.env`, private PDFs, generated media, or local vector indexes.
