@@ -89,6 +89,7 @@
 - Rename documents without changing stored files (completed)
 - Mark important documents as favorites (completed)
 - Present document history in a tabular UI (completed)
+- Filter document history by name or filename (completed)
 - Make CORS origins configurable for security (completed)
 - Strengthen chart and figure vision descriptions (completed)
 - Preview retrieved image evidence in the custom UI (completed)

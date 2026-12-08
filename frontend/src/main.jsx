@@ -21,6 +21,7 @@ function App() {
   const [metrics, setMetrics] = useState([]);
   const [documents, setDocuments] = useState([]);
   const [showArchived, setShowArchived] = useState(false);
+  const [historyFilter, setHistoryFilter] = useState("");
   const [actionInProgress, setActionInProgress] = useState("");
   const [backendHealth, setBackendHealth] = useState("checking");
   const [loadedIndexes, setLoadedIndexes] = useState(null);
@@ -478,7 +479,8 @@ function App() {
         <button className="history-toggle" type="button" onClick={() => { setShowArchived(!showArchived); refreshDocuments(!showArchived); }}>
           {showArchived ? "Show active documents" : "Show archived documents"}
         </button>
-        {documents.length === 0 ? (
+        <input className="history-filter" value={historyFilter} onChange={(event) => setHistoryFilter(event.target.value)} placeholder="Filter documents..." />
+        {documents.filter((document) => `${document.display_name || ""} ${document.filename}`.toLowerCase().includes(historyFilter.toLowerCase())).length === 0 ? (
           <p className="muted">Uploaded documents will appear here.</p>
         ) : (
           <div className="history-table-wrap">
@@ -487,7 +489,7 @@ function App() {
                 <tr><th>Document</th><th>Status</th><th>Favorite</th><th>Actions</th></tr>
               </thead>
               <tbody>
-                {documents.map((document) => (
+                {documents.filter((document) => `${document.display_name || ""} ${document.filename}`.toLowerCase().includes(historyFilter.toLowerCase())).map((document) => (
                   <tr key={document.document_id}>
                     <td><strong>{document.display_name || document.filename}</strong><small>{document.filename}</small></td>
                     <td><span className={`document-status ${document.archived ? "archived" : ""}`}>{document.archived ? "Archived" : document.status}</span></td>
