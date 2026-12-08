@@ -23,6 +23,20 @@ def _include_calculation(answer: str, calculation: str | None) -> str:
     return f"{answer.rstrip()}\n\n{calculation}"
 
 
+def _content_guidance(retrieved: list[dict[str, object]]) -> str:
+    """Return answer instructions tailored to the retrieved evidence types."""
+
+    types = {str(record.get("content_type")) for record in retrieved}
+    guidance = []
+    if "table" in types:
+        guidance.append("For tables, preserve exact values and row/column relationships.")
+    if "image" in types or "chart" in types:
+        guidance.append("For charts or figures, use only visible titles, labels, trends, and values; do not guess.")
+    if "ocr" in types:
+        guidance.append("For OCR evidence, tolerate minor recognition errors but quote the visible wording carefully.")
+    return " ".join(guidance)
+
+
 def generate_answer(question: str, retrieved: list[dict[str, object]]) -> dict[str, object]:
     """Ask Gemini to answer only from retrieved evidence."""
 
@@ -37,6 +51,7 @@ def generate_answer(question: str, retrieved: list[dict[str, object]]) -> dict[s
     evidence = "\n\n".join(f"[Page {r['page_number']} | {r['content_type']}]\n{r['content']}" for r in retrieved)
     prompt = ("Answer the user's question using only the evidence below. If the evidence does not contain the answer, say that clearly. "
               "For numerical questions, preserve exact values. Cite sources like [Page 2].\n\n"
+              f"{_content_guidance(retrieved)}\n\n"
               f"Question: {question}\n\nEvidence:\n{evidence}\n\n{calculation or ''}")
     try:
         from google import genai

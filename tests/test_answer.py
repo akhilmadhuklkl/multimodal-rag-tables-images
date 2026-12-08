@@ -1,4 +1,4 @@
-from backend.answer import generate_answer
+from backend.answer import _content_guidance, generate_answer
 
 
 def test_generate_answer_reports_missing_evidence():
@@ -21,3 +21,15 @@ def test_generate_answer_keeps_verified_numeric_hint(monkeypatch):
     result = generate_answer("What was the revenue in 2024?", [{"page_number": 2, "content_type": "table", "content": "| Year | Revenue |\n| --- | --- |\n| 2024 | 180 |"}])
 
     assert "value for 2024 is 180" in result["answer"]
+
+
+def test_content_guidance_covers_table_chart_and_ocr_records():
+    guidance = _content_guidance([
+        {"content_type": "table"},
+        {"content_type": "image"},
+        {"content_type": "ocr"},
+    ])
+
+    assert "exact values" in guidance
+    assert "do not guess" in guidance
+    assert "OCR evidence" in guidance
