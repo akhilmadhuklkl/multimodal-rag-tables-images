@@ -108,6 +108,7 @@
 - Display API request IDs in frontend errors (completed)
 - Test request ID response/log consistency (completed)
 - Test generated request IDs for ordinary browser requests (completed)
+- Refresh final project status with current verification results (completed)
 - Make CORS origins configurable for security (completed)
 - Strengthen chart and figure vision descriptions (completed)
 - Preview retrieved image evidence in the custom UI (completed)
