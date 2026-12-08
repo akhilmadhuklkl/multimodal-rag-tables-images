@@ -19,3 +19,14 @@ def test_vector_index_ignores_weak_matches():
     results = VectorIndex.build(records).search("unrelated astronomy topic")
 
     assert results == []
+
+
+def test_vector_index_hybrid_score_rewards_exact_terms():
+    records = [
+        {"record_id": "table", "content": "Revenue 2024 table value 180."},
+        {"record_id": "text", "content": "The report discusses business performance."},
+    ]
+
+    results = VectorIndex.build(records).search("revenue 2024", limit=1)
+
+    assert results[0]["record_id"] == "table"

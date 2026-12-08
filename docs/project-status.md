@@ -9,6 +9,7 @@ The local MVP for Multimodal RAG for Tables and Images is complete. Deployment i
 - Generate optional Gemini descriptions for figures and charts.
 - Preserve page, file, table, and image provenance.
 - Build and persist a local TF-IDF retrieval index.
+- Rank retrieval with a lightweight hybrid TF-IDF and exact-term strategy.
 - Retrieve grounded evidence and generate cited answers.
 - Provide deterministic numerical hints for common table questions.
 - Compare multimodal retrieval with a text-only baseline across 20 benchmark questions.

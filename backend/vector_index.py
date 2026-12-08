@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 import pickle
+import re
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -32,10 +33,16 @@ class VectorIndex:
             return []
         query_vector = self.vectorizer.transform([query])
         scores = cosine_similarity(query_vector, self.matrix)[0]
-        ranked_indices = scores.argsort()[::-1][:limit]
+        query_terms = set(re.findall(r"[a-z0-9]+", query.lower()))
+        hybrid_scores = []
+        for index, score in enumerate(scores):
+            record_terms = set(re.findall(r"[a-z0-9]+", str(self.records[index].get("content", "")).lower()))
+            overlap = len(query_terms & record_terms) / max(len(query_terms), 1)
+            hybrid_scores.append(float(score) * 0.8 + overlap * 0.2)
+        ranked_indices = sorted(range(len(hybrid_scores)), key=lambda index: hybrid_scores[index], reverse=True)[:limit]
         results = []
         for index in ranked_indices:
-            score = float(scores[index])
+            score = hybrid_scores[index]
             # A zero/near-zero cosine score is not useful evidence for RAG.
             if score < MIN_RELEVANCE_SCORE:
                 continue
