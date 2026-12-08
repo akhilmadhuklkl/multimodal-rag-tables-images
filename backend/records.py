@@ -45,8 +45,14 @@ def build_records(inspection: dict[str, object]) -> list[dict[str, object]]:
             )
         for image in page["images"]:
             description = image.get("description", "")
-            fallback_content = description or page.get("text", "") or f"image figure on page {page_number}"
-            if page.get("image_count") and not description and page.get("ocr_used") is False:
+            page_text = page.get("text", "")
+            evidence_parts = []
+            if description:
+                evidence_parts.append(f"Vision description: {description}")
+            if page_text:
+                evidence_parts.append(f"Page text: {page_text}")
+            fallback_content = "\n".join(evidence_parts) or f"image figure on page {page_number}"
+            if page.get("image_count") and not description and not page_text and page.get("ocr_used") is False:
                 fallback_content = f"scanned page image on page {page_number}; OCR text unavailable"
             records.append(
                 {

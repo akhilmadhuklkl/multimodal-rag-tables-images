@@ -46,7 +46,7 @@ def test_image_record_uses_page_text_when_description_is_missing():
 
     records = build_records(inspection)
 
-    assert records[1]["content"] == "Revenue chart increased."
+    assert records[1]["content"] == "Page text: Revenue chart increased."
 
 
 def test_scanned_image_record_remains_searchable_without_ocr():
@@ -66,3 +66,23 @@ def test_scanned_image_record_remains_searchable_without_ocr():
     records = build_records(inspection)
 
     assert "scanned page" in records[0]["content"]
+
+
+def test_image_record_combines_vision_description_and_page_text():
+    inspection = {
+        "filename": "report.pdf",
+        "pages": [{
+            "page_number": 3,
+            "source_type": "text",
+            "text": "Revenue Growth",
+            "ocr_used": False,
+            "image_count": 1,
+            "tables": [],
+            "images": [{"image_number": 1, "filename": "chart.png", "width": 10, "height": 10, "description": "Bars increase each year."}],
+        }],
+    }
+
+    records = build_records(inspection)
+
+    assert "Bars increase each year." in records[1]["content"]
+    assert "Revenue Growth" in records[1]["content"]

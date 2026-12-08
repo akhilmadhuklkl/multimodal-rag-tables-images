@@ -81,6 +81,7 @@
 - Preserve page text as searchable fallback for undescribed images (completed)
 - Preserve scanned pages when OCR is unavailable (completed)
 - Use content-type-aware instructions for grounded answers (completed)
+- Combine vision descriptions with page/OCR evidence (completed)
 - Combine TF-IDF similarity with exact-term overlap for stronger local retrieval (completed)
 - Strengthen chart and figure vision descriptions (completed)
 - Preview retrieved image evidence in the custom UI (completed)
