@@ -92,4 +92,5 @@ npm run build
 
 From the repository root, run `./scripts/verify_project.ps1` to execute the
 backend test suite and build the frontend from the correct working directories.
+GitHub Actions also checks patch whitespace alongside the test and build jobs.
 - Never commit `.env`, private PDFs, generated media, or local vector indexes.
