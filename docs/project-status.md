@@ -11,6 +11,7 @@ The local MVP for Multimodal RAG for Tables and Images is complete. Deployment i
 - Preserve page, file, table, and image provenance.
 - Build and persist a local TF-IDF retrieval index.
 - Rank retrieval with a lightweight hybrid TF-IDF and exact-term strategy.
+- Support opt-in small local semantic embeddings with hybrid fallback.
 - Retrieve grounded evidence and generate cited answers.
 - Provide deterministic numerical hints for common table questions.
 - Compare multimodal retrieval with a text-only baseline across 25 benchmark questions.

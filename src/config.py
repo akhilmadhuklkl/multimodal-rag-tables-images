@@ -15,6 +15,8 @@ class Settings:
     media_directory: str = "data/processed"
     vision_model: str = "gemini-3.5-flash-lite"
     document_registry_path: str = "data/processed/documents.json"
+    embedding_provider: str = "hybrid"
+    semantic_model: str = "all-MiniLM-L6-v2"
 
 
 def get_settings() -> Settings:
@@ -27,4 +29,6 @@ def get_settings() -> Settings:
         media_directory=os.getenv("MEDIA_DIRECTORY", "data/processed"),
         vision_model=os.getenv("VISION_MODEL", "gemini-3.5-flash-lite"),
         document_registry_path=os.getenv("DOCUMENT_REGISTRY_PATH", "data/processed/documents.json"),
+        embedding_provider=os.getenv("EMBEDDING_PROVIDER", "hybrid"),
+        semantic_model=os.getenv("SEMANTIC_MODEL", "all-MiniLM-L6-v2"),
     )

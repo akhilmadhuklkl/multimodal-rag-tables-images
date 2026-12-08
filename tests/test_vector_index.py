@@ -30,3 +30,17 @@ def test_vector_index_hybrid_score_rewards_exact_terms():
     results = VectorIndex.build(records).search("revenue 2024", limit=1)
 
     assert results[0]["record_id"] == "table"
+
+
+def test_vector_index_supports_opt_in_semantic_provider(monkeypatch):
+    class FakeModel:
+        def encode(self, texts, normalize_embeddings=True):
+            return [[1.0] for _ in texts]
+
+    monkeypatch.setenv("EMBEDDING_PROVIDER", "semantic")
+    monkeypatch.setattr("backend.vector_index._get_semantic_model", lambda name: FakeModel())
+
+    index = VectorIndex.build([{"record_id": "r1", "content": "revenue"}])
+
+    assert index.embedding_provider == "semantic"
+    assert index.search("revenue", limit=1)[0]["record_id"] == "r1"

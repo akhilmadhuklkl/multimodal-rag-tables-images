@@ -70,4 +70,7 @@ npm run build
 - If a document cannot be reopened, check that its local PDF and saved index still exist.
 - If native table detection is unavailable, simple Year/Revenue text tables use a fallback parser.
 - If Tesseract is unavailable, scanned image pages remain searchable with explicit OCR-fallback metadata.
+- Semantic embeddings are opt-in with `EMBEDDING_PROVIDER=semantic`; the small
+  `all-MiniLM-L6-v2` model is used and cached once, while the default hybrid
+  mode avoids downloading a model.
 - Never commit `.env`, private PDFs, generated media, or local vector indexes.
