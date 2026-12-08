@@ -40,7 +40,7 @@ function App() {
   }
 
   function visibleDocuments() {
-    return documents
+    return [...documents]
       .filter((document) => `${document.display_name || ""} ${document.filename} ${(document.tags || []).join(" ")}`.toLowerCase().includes(historyFilter.toLowerCase()))
       .sort((left, right) => {
         if (historySort === "name") return (left.display_name || left.filename).localeCompare(right.display_name || right.filename);
