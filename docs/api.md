@@ -16,6 +16,10 @@ Checks that the backend is running and reports the number of loaded indexes.
 
 Lists active documents. Add `?include_archived=true` to include archived entries.
 
+### `POST /api/documents/{document_id}/rename?name=Annual%20Report`
+
+Updates a document's display name without changing its UUID, PDF, media, or saved index.
+
 ### `GET /api/metrics`
 
 Returns average timing metrics for inspection, indexing, search, and question answering.

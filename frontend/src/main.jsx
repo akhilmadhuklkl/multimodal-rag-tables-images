@@ -117,6 +117,24 @@ function App() {
     } finally { setActionInProgress(""); }
   }
 
+  async function renameDocument(document) {
+    const name = window.prompt("Enter a display name for this document:", document.display_name || document.filename);
+    if (!name?.trim()) return;
+    setActionInProgress(`rename-${document.document_id}`);
+    try {
+      const response = await fetch(`http://localhost:8000/api/documents/${document.document_id}/rename?name=${encodeURIComponent(name)}`, { method: "POST" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || "Could not rename document.");
+      setMessage("Document renamed.");
+      await refreshDocuments(showArchived);
+    } catch (error) {
+      setStatus("error");
+      setMessage(error.message);
+    } finally {
+      setActionInProgress("");
+    }
+  }
+
   async function copyAnswer() {
     if (!answer?.answer) return;
     await navigator.clipboard.writeText(answer.answer);
@@ -448,9 +466,10 @@ function App() {
           <div className="history-list">
             {documents.map((document) => (
               <div className="history-row" key={document.document_id}>
-                <strong>{document.filename}</strong>
+                <strong>{document.display_name || document.filename}</strong>
                 <span>{document.status}</span>
                 {!document.archived && <button type="button" disabled={Boolean(actionInProgress)} onClick={() => reopenDocument(document)}>{actionInProgress === `open-${document.document_id}` ? "Opening..." : "Open"}</button>}
+                {!document.archived && <button type="button" disabled={Boolean(actionInProgress)} onClick={() => renameDocument(document)}>{actionInProgress === `rename-${document.document_id}` ? "Renaming..." : "Rename"}</button>}
                 {document.archived ? (
                   <>
                     <button type="button" disabled={Boolean(actionInProgress)} onClick={() => restoreDocument(document.document_id)}>{actionInProgress === `restore-${document.document_id}` ? "Restoring..." : "Restore"}</button>

@@ -86,6 +86,7 @@
 - Add storage-conscious opt-in semantic embeddings (completed)
 - Classify chart images separately from generic figures (completed)
 - Preprocess scanned pages before OCR (completed)
+- Rename documents without changing stored files (completed)
 - Strengthen chart and figure vision descriptions (completed)
 - Preview retrieved image evidence in the custom UI (completed)
 - Run vision description during demo evaluation (completed)

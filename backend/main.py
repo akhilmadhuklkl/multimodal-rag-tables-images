@@ -14,7 +14,7 @@ from backend.evaluation import compare_summaries
 from backend.baseline import text_only_records
 from src.logging_config import configure_logging
 from src.metrics import measure, summarize_metrics
-from backend.document_store import archive_document, delete_document, load_documents, restore_document, save_document
+from backend.document_store import archive_document, delete_document, load_documents, rename_document, restore_document, save_document
 from backend.security import validate_document_id
 import shutil
 import json
@@ -111,6 +111,17 @@ def restore_document_endpoint(document_id: str) -> dict[str, str]:
     if not restore_document(settings.document_registry_path, document_id):
         raise HTTPException(status_code=404, detail="Document not found.")
     return {"document_id": document_id, "status": "restored"}
+
+
+@app.post("/api/documents/{document_id}/rename")
+def rename_document_endpoint(document_id: str, name: str = Query(..., min_length=1, max_length=120)) -> dict[str, str]:
+    """Rename a document's display label without moving its files."""
+
+    if not name.strip():
+        raise HTTPException(status_code=422, detail="Document name must contain non-whitespace characters.")
+    if not rename_document(settings.document_registry_path, document_id, name.strip()):
+        raise HTTPException(status_code=404, detail="Document not found.")
+    return {"document_id": document_id, "display_name": name.strip(), "status": "renamed"}
 
 
 @app.delete("/api/documents/{document_id}")

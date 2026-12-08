@@ -1,4 +1,4 @@
-from backend.document_store import load_documents, save_document
+from backend.document_store import load_documents, rename_document, save_document
 
 
 def test_document_store_saves_and_replaces_metadata(tmp_path):
@@ -10,3 +10,11 @@ def test_document_store_saves_and_replaces_metadata(tmp_path):
 
     assert len(documents) == 1
     assert documents[0]["status"] == "ready"
+
+
+def test_rename_document_updates_display_name(tmp_path):
+    path = tmp_path / "documents.json"
+    save_document(path, {"document_id": "1", "filename": "one.pdf"})
+
+    assert rename_document(path, "1", "Annual Report") is True
+    assert load_documents(path)[0]["display_name"] == "Annual Report"

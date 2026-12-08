@@ -41,6 +41,18 @@ def restore_document(path: str | Path, document_id: str) -> bool:
     return False
 
 
+def rename_document(path: str | Path, document_id: str, display_name: str) -> bool:
+    """Update a document's display name without changing its stored files."""
+
+    documents = load_documents(path)
+    for document in documents:
+        if document["document_id"] == document_id:
+            document["display_name"] = display_name
+            save_document(path, document)
+            return True
+    return False
+
+
 def delete_document(path: str | Path, document_id: str) -> dict[str, object] | None:
     """Remove one document from the registry and return its metadata."""
     documents = load_documents(path)
