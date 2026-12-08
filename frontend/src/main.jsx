@@ -45,7 +45,7 @@ function App() {
       .sort((left, right) => {
         if (historySort === "name") return (left.display_name || left.filename).localeCompare(right.display_name || right.filename);
         if (historySort === "favorite") return Number(Boolean(right.favorite)) - Number(Boolean(left.favorite));
-        return 0;
+        return String(right.uploaded_at || "").localeCompare(String(left.uploaded_at || ""));
       });
   }
 
