@@ -70,6 +70,7 @@
 - Show correct-answer count in the benchmark summary (completed)
 - Show correct-source count in the benchmark summary (completed)
 - Show expected source pages in evaluation rows (completed)
+- Show expected benchmark answers in evaluation rows (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation

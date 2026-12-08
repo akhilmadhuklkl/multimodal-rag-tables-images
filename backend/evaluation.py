@@ -15,6 +15,7 @@ def evaluate_prediction(case: dict[str, object], prediction: dict[str, object]) 
     expected = normalize_answer(str(case["expected_answer"]))
     return {
         "question": case["question"],
+        "expected_answer": case["expected_answer"],
         "answer_match": expected in answer,
         "source_match": case["expected_page"] in prediction.get("sources", []),
         "expected_page": case["expected_page"],
