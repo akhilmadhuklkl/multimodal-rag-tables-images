@@ -341,6 +341,13 @@ function App() {
                     <strong>{result.content_type.toUpperCase()}</strong>
                     <span>Page {result.page_number} · Score {result.score} · <a href={`#source-page-${result.page_number}`}>View source</a></span>
                   </div>
+                  {result.content_type === "image" && result.filename && inspection && (
+                    <img
+                      className="result-image"
+                      src={`http://localhost:8000/media/${inspection.filename.replace(/\.pdf$/i, "")}/images/${result.filename}`}
+                      alt={`Retrieved image from page ${result.page_number}`}
+                    />
+                  )}
                   <p>{result.content}</p>
                 </article>
               ))}
