@@ -19,6 +19,7 @@ from backend.security import validate_document_id
 import shutil
 import json
 import logging
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -71,6 +72,16 @@ def get_index(document_id: str) -> VectorIndex | None:
     return indexes[document_id]
 app = FastAPI(title=settings.app_name, version="0.1.0")
 app.mount("/media", StaticFiles(directory=settings.media_directory, check_dir=False), name="media")
+
+
+@app.middleware("http")
+async def add_request_id(request, call_next):
+    """Attach a non-sensitive request ID to every API response."""
+
+    request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = request_id
+    return response
 
 app.add_middleware(
     CORSMiddleware,

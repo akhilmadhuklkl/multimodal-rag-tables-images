@@ -1,6 +1,8 @@
 # API reference
 
 The local FastAPI server runs at `http://localhost:8000`.
+Every API response includes an `X-Request-ID` header for troubleshooting. A
+client may provide its own request ID, or the backend will generate one.
 
 ## Health and history
 

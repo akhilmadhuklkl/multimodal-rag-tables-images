@@ -93,6 +93,7 @@
 - Sort document history by name, favorites, or newest (completed)
 - Organize documents with editable tags (completed)
 - Filter document history by tags (completed)
+- Add traceable request IDs to API responses (completed)
 - Make CORS origins configurable for security (completed)
 - Strengthen chart and figure vision descriptions (completed)
 - Preview retrieved image evidence in the custom UI (completed)
