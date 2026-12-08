@@ -84,7 +84,7 @@ if the model does not include an inline citation itself:
 
 ### `POST /api/documents/{document_id}/evaluate`
 
-Runs the 20-question benchmark against multimodal RAG and the text-only baseline.
+Runs the 25-question benchmark against multimodal RAG and the text-only baseline.
 The response includes a UTC `generated_at` timestamp for tracking benchmark runs.
 Each per-question result includes the expected answer used for comparison.
 It also includes the actual source pages returned by retrieval.

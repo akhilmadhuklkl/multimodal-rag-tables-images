@@ -83,6 +83,6 @@
 
 ## Milestone 5: Evaluation
 
-- Create 20 table and chart questions (starter benchmark added)
+- Create 25 table, chart, OCR, image, and source questions (completed)
 - Compare against text-only RAG (completed)
 - Measure exact numerical matches and source correctness (completed)

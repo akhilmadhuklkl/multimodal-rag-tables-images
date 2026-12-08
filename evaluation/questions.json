@@ -18,5 +18,10 @@
   {"id":"ocr-002","question":"What kind of page is being tested?","expected_answer":"scanned page","expected_page":4,"content_type":"ocr"},
   {"id":"text-001","question":"What is the document used to test?","expected_answer":"text, tables, charts, images, and OCR","expected_page":1,"content_type":"text"},
   {"id":"text-002","question":"What is the name of the report?","expected_answer":"multimodal RAG demo report","expected_page":1,"content_type":"text"},
-  {"id":"source-001","question":"Which page contains the revenue table?","expected_answer":"page 2","expected_page":2,"content_type":"source"}
+  {"id":"source-001","question":"Which page contains the revenue table?","expected_answer":"page 2","expected_page":2,"content_type":"source"},
+  {"id":"chart-006","question":"What was the revenue value for 2021 in the chart?","expected_answer":"100","expected_page":3,"content_type":"chart"},
+  {"id":"chart-007","question":"How many years are shown in the revenue chart?","expected_answer":"4","expected_page":3,"content_type":"chart"},
+  {"id":"ocr-003","question":"What phrase identifies the scanned page?","expected_answer":"scanned page for OCR testing","expected_page":4,"content_type":"ocr"},
+  {"id":"image-001","question":"What type of visual is shown on page 3?","expected_answer":"chart","expected_page":3,"content_type":"image"},
+  {"id":"source-002","question":"Which page contains the revenue chart?","expected_answer":"page 3","expected_page":3,"content_type":"source"}
 ]

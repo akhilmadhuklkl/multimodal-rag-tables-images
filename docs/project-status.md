@@ -13,13 +13,13 @@ The local MVP for Multimodal RAG for Tables and Images is complete. Deployment i
 - Rank retrieval with a lightweight hybrid TF-IDF and exact-term strategy.
 - Retrieve grounded evidence and generate cited answers.
 - Provide deterministic numerical hints for common table questions.
-- Compare multimodal retrieval with a text-only baseline across 20 benchmark questions.
+- Compare multimodal retrieval with a text-only baseline across 25 benchmark questions.
 - Track timing metrics, document history, processing failures, archiving, restoration, and deletion.
 - Use a custom React/Vite UI with source-page links, health status, validation, and answer copying.
 - Preview retrieved chart and figure thumbnails alongside their descriptions.
 
-The latest local benchmark reached 40% multimodal answer accuracy versus 10%
-for the text-only baseline, with 90% source accuracy for both.
+The latest 25-question local benchmark reached 40% multimodal answer accuracy
+versus 16% for the text-only baseline, with 84% source accuracy for both.
 
 ## Verification commands
 
