@@ -213,6 +213,17 @@ function App() {
     }
   }
 
+  function downloadEvaluation() {
+    if (!evaluation) return;
+    const blob = new Blob([JSON.stringify(evaluation, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "multimodal-rag-evaluation.json";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <main className="app-shell">
       <section className="hero">
@@ -327,6 +338,7 @@ function App() {
           {evaluation && (
             <article className="evaluation-card" id="evaluation">
               <p className="section-label">EVALUATION REPORT</p>
+              <button className="evaluation-button" type="button" onClick={downloadEvaluation}>Download JSON report</button>
               <div className="metric-grid">
                 <div><strong>{evaluation.multimodal.summary.answer_accuracy}%</strong><span>Multimodal accuracy</span></div>
                 <div><strong>{evaluation.text_only_baseline.summary.answer_accuracy}%</strong><span>Text-only accuracy</span></div>
