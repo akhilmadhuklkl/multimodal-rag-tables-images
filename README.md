@@ -2,9 +2,9 @@
 
 Project 11 in my AI Engineering learning journey.
 
-This project will build a Retrieval-Augmented Generation (RAG) system that can answer questions from PDFs containing text, tables, charts, and images while showing the original source page.
+This project is a local Retrieval-Augmented Generation (RAG) system that answers questions from PDFs containing text, tables, charts, and images while showing the original source page.
 
-## Planned capabilities
+## Capabilities
 
 - Extract text, tables, and images from PDFs
 - Preserve table structure
@@ -13,20 +13,21 @@ This project will build a Retrieval-Augmented Generation (RAG) system that can a
 - Answer numerical questions with citations
 - Compare multimodal RAG with text-only RAG
 
-## Planned stack
+## Stack
 
 - Python and FastAPI backend
 - React and Vite frontend
 - PyMuPDF
 - pandas
-- ChromaDB
+- Local TF-IDF and exact-term retrieval, with optional semantic embeddings
 - Vision-capable language model
 
 ## Project status
 
-Core local workflow is implemented: upload, PDF inspection, OCR fallback, table and
-image extraction, Gemini descriptions, retrieval, grounded answers, evaluation,
-history management, and custom UI.
+The local workflow is complete: upload, PDF inspection, OCR fallback, table and
+image extraction, optional Gemini descriptions, retrieval, grounded answers,
+evaluation, history management, and a custom React UI. Deployment is intentionally
+postponed.
 
 ## Getting started
 
@@ -37,6 +38,9 @@ See [`docs/project-status.md`](docs/project-status.md) for the current completio
 See [`docs/architecture.md`](docs/architecture.md) for the system flow and component responsibilities.
 See [`docs/portfolio.md`](docs/portfolio.md) for interview and portfolio talking points.
 
+Run `./scripts/verify_project.ps1` from the repository root to run the backend
+tests and build the frontend.
+
 GitHub Actions runs the Python tests and frontend build automatically on pushes and pull requests.
 
 ## Development
@@ -45,9 +49,11 @@ GitHub Actions runs the Python tests and frontend build automatically on pushes 
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pytest
-uvicorn backend.main:app --reload
 
+# Terminal 1: backend
+uvicorn backend.main:app --reload --port 8000
+
+# Terminal 2: frontend
 cd frontend
 npm install
 npm run dev

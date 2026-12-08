@@ -111,6 +111,7 @@
 - Refresh final project status with current verification results (completed)
 - Add one-command backend and frontend verification helper (completed)
 - Check patch whitespace in continuous integration (completed)
+- Refresh README for the completed local workflow (completed)
 - Make CORS origins configurable for security (completed)
 - Strengthen chart and figure vision descriptions (completed)
 - Preview retrieved image evidence in the custom UI (completed)
