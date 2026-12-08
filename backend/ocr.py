@@ -12,10 +12,11 @@ def extract_ocr_text(page) -> str:
 
     try:
         import pytesseract
-        from PIL import Image
+        from PIL import Image, ImageOps
 
         pixmap = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
         image = Image.frombytes("RGB", [pixmap.width, pixmap.height], pixmap.samples)
+        image = ImageOps.autocontrast(ImageOps.grayscale(image))
         return " ".join(pytesseract.image_to_string(image).split())
     except Exception:
         return ""
