@@ -41,7 +41,7 @@ function App() {
 
   function visibleDocuments() {
     return documents
-      .filter((document) => `${document.display_name || ""} ${document.filename}`.toLowerCase().includes(historyFilter.toLowerCase()))
+      .filter((document) => `${document.display_name || ""} ${document.filename} ${(document.tags || []).join(" ")}`.toLowerCase().includes(historyFilter.toLowerCase()))
       .sort((left, right) => {
         if (historySort === "name") return (left.display_name || left.filename).localeCompare(right.display_name || right.filename);
         if (historySort === "favorite") return Number(Boolean(right.favorite)) - Number(Boolean(left.favorite));
