@@ -6,10 +6,10 @@ The local FastAPI server runs at `http://localhost:8000`.
 
 ### `GET /api/health`
 
-Checks that the backend is running.
+Checks that the backend is running and reports the number of loaded indexes.
 
 ```json
-{"status":"ok","service":"multimodal-rag-api"}
+{"status":"ok","service":"multimodal-rag-api","loaded_indexes":0}
 ```
 
 ### `GET /api/documents`

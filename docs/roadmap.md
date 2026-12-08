@@ -52,6 +52,7 @@
 - Cover saved-index workspace reopening in the end-to-end test (completed)
 - Cover missing saved-index workspace errors (completed)
 - Cover workspace document-ID safety validation (completed)
+- Report loaded indexes from the health endpoint (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation

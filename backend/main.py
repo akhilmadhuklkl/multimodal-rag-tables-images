@@ -81,10 +81,10 @@ app.add_middleware(
 
 
 @app.get("/api/health")
-def health_check() -> dict[str, str]:
+def health_check() -> dict[str, object]:
     """Confirm that the backend is running."""
 
-    return {"status": "ok", "service": "multimodal-rag-api"}
+    return {"status": "ok", "service": "multimodal-rag-api", "loaded_indexes": len(indexes)}
 
 
 @app.get("/api/documents")
