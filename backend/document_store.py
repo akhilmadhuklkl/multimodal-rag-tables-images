@@ -53,6 +53,18 @@ def rename_document(path: str | Path, document_id: str, display_name: str) -> bo
     return False
 
 
+def set_favorite(path: str | Path, document_id: str, favorite: bool) -> bool:
+    """Set a document's favorite marker in the local registry."""
+
+    documents = load_documents(path)
+    for document in documents:
+        if document["document_id"] == document_id:
+            document["favorite"] = favorite
+            save_document(path, document)
+            return True
+    return False
+
+
 def delete_document(path: str | Path, document_id: str) -> dict[str, object] | None:
     """Remove one document from the registry and return its metadata."""
     documents = load_documents(path)

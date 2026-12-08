@@ -20,6 +20,10 @@ Lists active documents. Add `?include_archived=true` to include archived entries
 
 Updates a document's display name without changing its UUID, PDF, media, or saved index.
 
+### `POST /api/documents/{document_id}/favorite?favorite=true`
+
+Sets or clears a document's favorite marker in the local history registry.
+
 ### `GET /api/metrics`
 
 Returns average timing metrics for inspection, indexing, search, and question answering.

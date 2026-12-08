@@ -14,7 +14,7 @@ from backend.evaluation import compare_summaries
 from backend.baseline import text_only_records
 from src.logging_config import configure_logging
 from src.metrics import measure, summarize_metrics
-from backend.document_store import archive_document, delete_document, load_documents, rename_document, restore_document, save_document
+from backend.document_store import archive_document, delete_document, load_documents, rename_document, restore_document, save_document, set_favorite
 from backend.security import validate_document_id
 import shutil
 import json
@@ -122,6 +122,15 @@ def rename_document_endpoint(document_id: str, name: str = Query(..., min_length
     if not rename_document(settings.document_registry_path, document_id, name.strip()):
         raise HTTPException(status_code=404, detail="Document not found.")
     return {"document_id": document_id, "display_name": name.strip(), "status": "renamed"}
+
+
+@app.post("/api/documents/{document_id}/favorite")
+def favorite_document_endpoint(document_id: str, favorite: bool = Query(...)) -> dict[str, object]:
+    """Set or clear a document's favorite marker."""
+
+    if not set_favorite(settings.document_registry_path, document_id, favorite):
+        raise HTTPException(status_code=404, detail="Document not found.")
+    return {"document_id": document_id, "favorite": favorite, "status": "updated"}
 
 
 @app.delete("/api/documents/{document_id}")
