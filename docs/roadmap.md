@@ -4,7 +4,7 @@
 
 - Create the project structure
 - Add dependency management
-- Add a small Streamlit application shell
+- Add a custom React/Vite application shell (completed)
 
 ## Milestone 2: PDF inspection
 
