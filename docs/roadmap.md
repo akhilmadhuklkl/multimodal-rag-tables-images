@@ -76,6 +76,7 @@
 - Show answer-failure count in benchmark summary (completed)
 - Show source-failure count in benchmark summary (completed)
 - Combine TF-IDF similarity with exact-term overlap for stronger local retrieval (completed)
+- Strengthen chart and figure vision descriptions (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation

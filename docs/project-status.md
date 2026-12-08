@@ -7,6 +7,7 @@ The local MVP for Multimodal RAG for Tables and Images is complete. Deployment i
 - Upload and validate PDF files.
 - Inspect page text, tables, images, and scanned pages with OCR fallback.
 - Generate optional Gemini descriptions for figures and charts.
+- Ask the vision model for chart titles, labels, trends, and visible values without guessing.
 - Preserve page, file, table, and image provenance.
 - Build and persist a local TF-IDF retrieval index.
 - Rank retrieval with a lightweight hybrid TF-IDF and exact-term strategy.
