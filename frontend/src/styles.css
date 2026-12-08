@@ -20,6 +20,7 @@ h1 { margin: 0; font-size: clamp(42px, 8vw, 82px); line-height: .95; }
 .health-dot { width: 8px; height: 8px; border-radius: 50%; background: #f2c14e; }
 .health-indicator.connected .health-dot { background: #62d39a; }
 .health-indicator.offline .health-dot { background: #f07b8d; }
+.health-count { color: #687089; font-size: 12px; }
 .error-banner { margin-top: 18px; padding: 14px 16px; border: 1px solid #f3bcc7; border-radius: 12px; color: #9e2e45; background: #fff1f3; line-height: 1.5; }
 .workspace-card { display: flex; justify-content: space-between; gap: 24px; align-items: center; margin-top: 24px; padding: 32px; border: 1px solid #dfe4f0; border-radius: 22px; background: white; }
 .section-label { color: #5c6ac4; }

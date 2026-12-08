@@ -21,13 +21,18 @@ function App() {
   const [showArchived, setShowArchived] = useState(false);
   const [actionInProgress, setActionInProgress] = useState("");
   const [backendHealth, setBackendHealth] = useState("checking");
+  const [loadedIndexes, setLoadedIndexes] = useState(null);
 
   async function checkBackend() {
     try {
       const response = await fetch("http://localhost:8000/api/health");
-      setBackendHealth(response.ok ? "connected" : "offline");
+      if (!response.ok) throw new Error("Backend unavailable");
+      const health = await response.json();
+      setBackendHealth("connected");
+      setLoadedIndexes(health.loaded_indexes ?? null);
     } catch {
       setBackendHealth("offline");
+      setLoadedIndexes(null);
     }
   }
 
@@ -218,6 +223,7 @@ function App() {
         </p>
         <div className={`health-indicator ${backendHealth}`}>
           <span className="health-dot" /> Backend {backendHealth}
+          {loadedIndexes !== null && <span className="health-count"> · {loadedIndexes} index(es)</span>}
         </div>
         <nav className="quick-nav" aria-label="Workspace sections">
           <a href="#document">Document</a>

@@ -53,6 +53,7 @@
 - Cover missing saved-index workspace errors (completed)
 - Cover workspace document-ID safety validation (completed)
 - Report loaded indexes from the health endpoint (completed)
+- Show loaded-index count in the custom UI (completed)
 - Ensure generated answers visibly cite source pages (completed)
 
 ## Milestone 5: Evaluation
